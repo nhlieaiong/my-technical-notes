@@ -1,0 +1,455 @@
+ /*  CSS变量定义 - VS Code深色主题配色方案,使用CSS变量便于统一管理和修改颜色 */
+:root {
+    --bg-primary: #1e1e1e;      /* 主背景色 - VS Code编辑器背景 */
+    --bg-secondary: #252526;    /* 次级背景色 - VS Code侧边栏 */
+    --bg-tertiary: #2d2d30;     /* 第三级背景色 - 用于表格等 */
+    --border-color: #424242;    /* 边框颜色 */
+    --text-primary: #d4d4d4;    /* 主要文字颜色 */
+    --text-secondary: #858585;  /* 次要文字颜色 */
+    --text-accent: #4ec9b0;     /* 强调文字颜色 - 青色 */
+    --accent-blue: #007acc;     /* 蓝色强调色 - 用于链接、按钮 */
+    --accent-green: #4CAF50;    /* 绿色强调色 - 用于激活状态 */
+    --accent-yellow: #dcdcaa;   /* 黄色强调色 - 用于子标题 */
+    --accent-red: #f44747;      /* 红色强调色 - 用于警告、错误 */
+    --accent-purple: #c586c0;   /* 紫色强调色 - 用于特殊标记 */
+    --accent-BrightBlue: #4c63e4;  /*亮蓝强调色 - 用于特殊标记 */
+    --hover-bg: #2a2d2e;        /* 鼠标悬停背景色 */
+    --active-bg: #094771;       /* 激活状态背景色 */
+}
+
+* {  /* 基础样式重置 清除所有元素的默认样式，确保跨浏览器一致性 */
+    margin: 0;          /* 清除所有元素的外边距 */
+    padding: 0;         /* 清除所有元素的内边距 */
+    box-sizing: border-box; /* 盒模型：宽度和高度包含padding和border */
+}
+
+html {  /*  HTML根元素样式*/
+    background-color: var(--bg-primary); /* 设置页面背景色 */
+    color: var(--text-primary);          /* 设置默认文字颜色 */
+    font-size: 16px;                     /* 设置基础字体大小 */
+    line-height: 1.6;                    /* 设置行高，提高可读性 */
+    font-family: 'Segoe UI', 'Microsoft YaHei', Arial, sans-serif; /* 字体栈 */
+    scroll-behavior: smooth;             /* 启用平滑滚动效果 */
+}
+
+body { /*  Body主容器样式*/
+    padding-top: 30px; /* 为顶部固定导航栏预留空间，防止内容被遮挡 */
+}
+
+a {/* 应用于页面中所有的基本链接 (<a> 标签) */
+    color: var(--accent-blue); /* 使用CSS变量中定义的蓝色强调色 (#007acc) */
+    text-decoration: none; /* 去掉默认的下划线，保持页面简洁 */
+    font-weight: 500; /* 稍微加粗一点，更醒目 */
+    transition: color 0.3s; /* 为颜色变化添加0.3秒的平滑过渡效果 */
+}
+
+/* 鼠标悬停在链接上的效果 */
+a:hover {
+    color: var(--text-accent); /* 悬停时变为青色强调色 (#4ec9b0)，符合整体色彩搭配 */
+    text-decoration: underline; /* 悬停时显示下划线，提示用户这是可点击的 */
+}
+
+/* 已访问过的链接 */
+a:visited {
+    color: var(--accent-purple); /* 使用紫色 (#c586c0)，与主色形成区别但依然协调 */
+}  /* ========== 超链接样式结束 ========== */
+
+.main-nav {  /* 主导航栏样式 固定在页面顶部，始终可见 */
+    position: fixed;    /* 固定定位，始终位于视口顶部 */
+    top: 0;             /* 距离顶部0像素 */
+    left: 0;            /* 距离左侧0像素 */
+    width: 100%;        /* 宽度占满整个视口 */
+    height: 50px;       /* 固定高度60像素 */
+    background-color: var(--bg-secondary); /* 导航栏背景色 */
+    display: flex;      /* 使用flex布局 */
+    align-items: center; /* 垂直居中对齐子元素 */
+    padding: 0 25px;    /* 左右内边距25像素 */
+    z-index: 1000;      /* 设置高z-index，确保在最上层 */
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5); /* 添加阴影效果 */
+    border-bottom: 1px solid var(--border-color); /* 底部边框 */
+}
+
+.main-nav .logo {  /* 网站Logo样式 */
+    font-size: 1.4rem;   /* 字体大小：1.4倍根元素字体大小 */
+    font-weight: 600;    /* 字体加粗程度 */
+    margin-right: 40px;  /* 右侧外边距，与导航链接分隔 */
+    color: var(--text-accent); /* Logo颜色使用强调色 */
+}
+
+.main-nav-links {  /* 主导航链接容器 */
+    display: flex;       /* 使用flex布局，水平排列链接 */
+    list-style: none;    /* 移除列表默认的圆点符号 */
+    gap: 20px;           /* 链接之间的间距为20像素 */
+}
+
+.main-nav-links a {  /* 主导航链接样式 */
+    color: var(--text-primary); /* 链接文字颜色 */
+    text-decoration: none;      /* 移除链接下划线 */
+    padding: 8px 16px;   /* 内边距，增加点击区域 */
+    border-radius: 4px;  /* 圆角边框 */
+    transition: all 0.3s; /* 所有属性变化都有0.3秒过渡动画 */
+    font-size: 0.95rem;  /* 字体大小稍小 */
+    font-weight: 500;    /* 中等加粗 */
+}
+
+.main-nav-links a:hover {  /* 主导航链接悬停效果 */
+    background-color: var(--hover-bg); /* 悬停时背景色变化 */
+    color: var(--text-accent);         /* 悬停时文字颜色变化 */
+}
+
+.main-nav-links a.active {  /* 主导航链接激活状态（当前所在章节） */
+    background-color: var(--active-bg); /* 激活状态背景色 */
+    color: white;        /* 激活状态文字颜色变为白色 */
+    font-weight: 600;    /* 激活状态加粗 */
+}
+
+.sub-nav {  /* 副导航栏样式  粘性定位，在主导航栏下方，随屏幕滚动 */
+    position: sticky;    /* 粘性定位，在滚动到特定位置时变为固定 */
+    top: 50px;           /* 在主导航栏下方（距离顶部60像素） */
+    background-color: var(--bg-secondary); /* 背景色 */
+    padding: 0px 25px;  /* 内边距：上下15像素，左右25像素 */
+    z-index: 999;        /* z-index略低于主导航栏 */
+    border-bottom: 1px solid var(--border-color); /* 底部边框 */
+    display: none;       /* 默认隐藏，通过JavaScript控制显示 */
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3); /* 阴影效果 */
+}
+
+.sub-nav.active {  /* 副导航栏激活状态（显示） */
+    display: block;      /* 显示副导航栏 */
+}
+
+.sub-nav-links {  /* 副导航链接容器 */
+    display: flex;       /* 使用flex布局 */
+    list-style: none;    /* 移除列表默认圆点 */
+    gap: 15px;           /* 链接间距 */
+    flex-wrap: wrap;     /* 允许换行，适应小屏幕 */
+}
+
+.sub-nav-links a {  /* 副导航链接样式 */
+    color: var(--text-primary); /* 文字颜色 */
+    text-decoration: none;      /* 移除下划线 */
+    padding: 5px 16px;   /* 内边距 */
+    background-color: var(--bg-tertiary); /* 背景色 */
+    border-radius: 20px; /* 圆形边框（胶囊样式） */
+    font-size: 0.9rem;   /* 字体大小 */
+    transition: all 0.3s; /* 过渡动画 */
+    border: 1px solid transparent; /* 边框，默认透明 */
+}
+
+.sub-nav-links a:hover {  /* 副导航链接悬停效果 */
+    background-color: var(--accent-blue); /* 悬停背景色变为蓝色 */
+    color: white;        /* 悬停文字颜色变为白色 */
+    border-color: var(--accent-blue); /* 悬停边框颜色 */
+}
+
+.sub-nav-links a.active {  /* 副导航链接激活状态 */
+    background-color: var(--accent-green); /* 激活背景色变为绿色 */
+    color: white;        /* 激活文字颜色变为白色 */
+    border-color: var(--accent-green); /* 激活边框颜色 */
+    font-weight: 600;    /* 激活状态加粗 */
+}
+
+/*  侧边栏悬停区域   屏幕最右侧的窄条，鼠标移入时显示侧边栏 */
+.sidebar-hover-area {
+    position: fixed;     /* 固定定位 */
+    top: 0;              /* 从顶部开始 */
+    right: 0;            /* 紧贴右侧 */
+    width: 40px;         /* 宽度20像素（很窄） */
+    height: 100vh;       /* 高度为整个视口高度 */
+    z-index: 901;        /* z-index高于侧边栏但低于主导航 */
+    cursor: pointer;     /* 鼠标指针变为手型，表示可交互 */
+}
+
+.sidebar {   /*侧边栏导航样式  默认隐藏，鼠标悬停时从右侧滑出 */
+    position: fixed;     /* 固定定位 */
+    top: 0;              /* 从顶部开始 */
+    right: 0;            /* 紧贴右侧 */
+    width: 280px;        /* 侧边栏宽度280像素 */
+    height: 100vh;       /* 高度为整个视口高度 */
+    background-color: var(--bg-secondary); /* 背景色 */
+    border-left: 1px solid var(--border-color); /* 左侧边框 */
+    padding: 80px 0 20px 0; /* 内边距：顶部80像素（留出导航栏空间） */
+    overflow-y: auto;    /* 垂直方向溢出时显示滚动条 */
+    z-index: 900;        /* z-index层级 */
+    transition: all 0.3s ease; /* 所有属性0.3秒缓动过渡 */
+    transform: translateX(100%); /* 默认向右平移100%（完全隐藏） */
+    opacity: 0;          /* 默认完全透明 */
+    visibility: hidden;  /* 默认不可见 */
+    box-shadow: -5px 0 15px rgba(0, 0, 0, 0.3); /* 左侧阴影效果 */
+}
+
+.sidebar.show {   /* 侧边栏显示状态 */
+    transform: translateX(0); /* 平移回原位（显示） */
+    opacity: 1;          /* 完全不透明 */
+    visibility: visible; /* 可见 */
+}
+
+.sidebar-header {   /* 侧边栏头部样式 */
+    padding: 0 20px 15px 20px; /* 内边距 */
+    border-bottom: 1px solid var(--border-color); /* 底部边框 */
+    margin-bottom: 15px; /* 底部外边距 */
+}
+
+.sidebar-header h3 {    /* 侧边栏标题样式 */
+    color: var(--text-accent); /* 标题颜色使用强调色 */
+    font-size: 1.2rem;   /* 字体大小 */
+}
+
+.sidebar-nav {    /* 侧边栏导航容器 */
+    padding: 0 10px;     /* 左右内边距10像素 */
+}
+
+.sidebar-nav a {    /* 侧边栏导航链接样式 */
+    display: block;      /* 块级显示，占满整行 */
+    padding: 10px 15px;  /* 内边距 */
+    color: var(--text-primary); /* 文字颜色 */
+    text-decoration: none; /* 移除下划线 */
+    border-radius: 4px;  /* 圆角 */
+    margin-bottom: 5px;  /* 底部外边距 */
+    transition: all 0.3s; /* 过渡动画 */
+    font-size: 0.95rem;  /* 字体大小 */
+    border-left: 3px solid transparent; /* 左侧边框，默认透明 */
+}
+
+.sidebar-nav a:hover {    /* 侧边栏导航链接悬停效果 */
+    background-color: var(--hover-bg); /* 悬停背景色 */
+    color: var(--text-accent);         /* 悬停文字颜色 */
+    border-left-color: var(--accent-blue); /* 左侧边框变为蓝色 */
+}
+
+.sidebar-nav a.active {    /* 侧边栏导航链接激活状态 */
+    background-color: var(--active-bg); /* 激活背景色 */
+    color: white;        /* 激活文字颜色 */
+    border-left-color: var(--accent-green); /* 左侧边框变为绿色 */
+}
+
+.sidebar-h3 {   /* 侧边栏中的h3标题样式（章节标题） */
+    padding: 10px 15px;  /* 内边距 */
+    color: var(--text-accent); /* 颜色使用强调色 */
+    font-weight: 600;    /* 字体加粗 */
+    margin-top: 15px;    /* 顶部外边距 */
+    margin-bottom: 5px;  /* 底部外边距 */
+    border-bottom: 1px solid var(--border-color); /* 底部边框 */
+}
+
+.sidebar-h3:first-child {    /* 侧边栏中第一个h3标题的特殊处理 */
+    margin-top: 0;       /* 第一个h3标题没有顶部外边距 */
+}
+
+.content {   /* 主要内容区域样式*/
+    padding: 25px;       /* 内边距25像素 */
+    max-width: 1200px;   /* 最大宽度1200像素 */
+    margin: 0 auto;      /* 水平居中 */
+}
+
+section {  /* 章节（section）样式 每个技术板块（如HTML、PLC）是一个section */
+    margin-bottom: 60px; /* 章节之间的底部间距60像素 */
+    padding: 30px 35px;  /* 内边距：上下30像素，左右35像素 */
+    border: 1px solid var(--border-color); /* 边框 */
+    border-radius: 8px;  /* 圆角边框 */
+    background-color: #1f1f1f; /* 背景色（稍浅于主背景） */
+    scroll-margin-top: 80px; /* 滚动到该元素时，顶部留出80像素空间 */
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3); /* 阴影效果 */
+}
+
+section h2 {    /* 章节主标题（h2）样式 */
+    color: var(--text-accent); /* 标题颜色使用强调色 */
+    font-size: 1.8rem;   /* 字体大小：1.8倍根元素字体大小 */
+    margin-bottom: 25px; /* 底部外边距 */
+    padding-bottom: 15px; /* 底部内边距 */
+    border-bottom: 2px solid var(--accent-blue); /* 底部边框，蓝色 */
+}
+
+
+article {   /*文章（article）样式  每个章节内的具体技术内容 */
+    margin-top: 30px;    /* 顶部外边距，与章节标题分隔 */
+}
+
+article h3 {   /* 文章中的h3标题样式（技术子类，如HTML4、HTML5） */
+    color: var(--text-accent); /* 标题颜色使用强调色 */
+    font-size: 1.5rem;   /* 字体大小：1.5倍根元素字体大小 */
+    margin: 30px 0 20px 0; /* 外边距：上下30像素，左右0，下20像素 */
+    padding: 10px 0;     /* 上下内边距10像素 */
+    border-bottom: 1px solid var(--border-color); /* 底部边框 */
+    scroll-margin-top: 120px; /* 滚动到该元素时，顶部留出120像素空间 */
+}
+
+article h4 {   /* 文章中的h4标题样式（技术点，如HTML标准结构） */
+    color: var(--accent-yellow); /* 标题颜色使用黄色 */
+    font-size: 1.25rem;  /* 字体大小：1.25倍根元素字体大小 */
+    margin: 25px 0 15px 0; /* 外边距：上25像素，下15像素 */
+    padding-left: 15px;  /* 左侧内边距，实现缩进效果 */
+    border-left: 3px solid var(--accent-purple); /* 左侧边框，紫色 */
+    scroll-margin-top: 100px; /* 滚动到该元素时，顶部留出100像素空间 */
+}
+
+article h5 {   /* 文章中的h5标题样式（更细的技术点） */
+    color: var(--accent-purple); /* 标题颜色使用紫色 */
+    font-size: 1.1rem;   /* 字体大小：1.1倍根元素字体大小 */
+    margin: 20px 0 10px 0; /* 外边距：上20像素，下10像素 */
+    padding-left: 15px;  /* 左侧内边距，实现缩进效果 */
+    scroll-margin-top: 100px; /* 滚动到该元素时，顶部留出100像素空间 */
+}
+
+article h6 {   /* 文章中的h6标题样式（更细的技术点） */
+    color: var(--accent-BrightBlue); /* 标题颜色使用紫色 */
+    font-size: 1.02rem;   /* 字体大小：1.1倍根元素字体大小 */
+    margin: 10px 0 0 0; /* 外边距：上10像素 */
+    padding-left: 5px;  /* 左侧内边距，实现缩进效果 */
+    scroll-margin-top: 100px; /* 滚动到该元素时，顶部留出100像素空间 */
+}
+
+article p {   /* 文章段落样式 */
+    margin-bottom: 15px; /* 段落之间的底部间距 */
+    line-height: 1.8;    /* 行高，提高可读性 */
+    color: var(--text-primary); /* 文字颜色 */
+}
+
+table {   /* 表格样式*/
+    width: 100%;         /* 表格宽度100%，占满父容器 */
+    border-collapse: collapse; /* 边框合并，使边框看起来更细 */
+    margin: 20px 0;      /* 表格上下外边距20像素 */
+    background-color: var(--bg-tertiary); /* 表格背景色 */
+    border: 1px solid var(--border-color); /* 表格边框 */
+}
+
+table caption {   /* 表格标题样式 */
+    caption-side: top;   /* 标题位于表格上方（默认值） */
+    padding: 12px;       /* 标题内边距 */
+    background-color: #3e3e42; /* 标题背景色 */
+    color: var(--text-accent); /* 标题文字颜色 */
+    font-weight: 600;    /* 标题字体加粗 */
+    border-bottom: 1px solid var(--border-color); /* 标题底部边框 */
+}
+
+th, td {   /* 表格单元格（表头和表数据）通用样式 */
+    padding: 12px 15px;  /* 单元格内边距 */
+    border: 1px solid var(--border-color); /* 单元格边框 */
+    text-align: left;    /* 文字左对齐 */
+}
+
+th {    /* 表头单元格特殊样式 */
+    background-color: #3e3e42; /* 表头背景色 */
+    color: var(--accent-yellow); /* 表头文字颜色使用黄色 */
+    font-weight: 600;    /* 表头字体加粗 */
+}
+
+tr:nth-child(even) {  /* 偶数行背景色 */
+    background-color: var(--bg-secondary);
+}
+
+tr:nth-child(odd) {  /* 奇数行背景色 */
+    background-color: var(--bg-tertiary);
+}
+
+tr:hover {   /* 表格行悬停效果 */
+    background-color: var(--hover-bg); /* 悬停时背景色变化 */
+}
+
+pre {  /*代码块样式 */
+    background-color: #0d0d0d; /* 深色背景，接近黑色 */
+    padding: 20px;       /* 内边距 */
+    border-radius: 6px;  /* 圆角 */
+    font-family: 'Consolas', 'Monaco', 'Courier New', monospace; /* 等宽字体 */
+    margin: 20px 0px;      /* 上下外边距 */
+    overflow-x: auto;    /* 水平方向溢出时显示滚动条 */
+    border: 1px solid var(--border-color); /* 边框 */
+    color: var(--text-accent); /* 代码文字颜色使用强调色 */
+    font-size: 0.95rem;  /* 字体大小稍小 */
+    line-height: 1.5;    /* 行高 */
+    white-space: pre-wrap; /* 保留空白符，允许自动换行 */
+    word-wrap: break-word; /* 长单词换行 */
+    word-break: break-all; /* 允许在任意字符间断行 */
+    tab-size: 4;         /* 制表符宽度为4个空格 */
+}
+
+ol, ul { /* 有序列表和无序列表通用样式 */
+    padding-left: 25px;  /* 左侧内边距，实现缩进效果 */
+    margin: 15px 0;      /* 上下外边距 */
+}
+
+li {   /* 列表项通用样式 */
+    margin-bottom: 10px; /* 列表项之间的底部间距 */
+    line-height: 1.7;    /* 行高 */
+}
+
+dl {   /* 定义列表（dl）样式 */
+    margin: 15px 0;      /* 上下外边距 */
+    padding-left: 20px;  /* 左侧内边距，实现缩进 */
+}
+
+dt {   /* 定义术语（dt）样式 */
+    font-weight: 600;    /* 字体加粗 */
+    color: var(--text-accent); /* 文字颜色使用强调色 */
+    margin-top: 10px;    /* 顶部外边距 */
+}
+
+dd {    /* 定义描述（dd）样式 */
+    margin-left: 20px;   /* 左侧外边距，实现缩进 */
+    margin-bottom: 5px;  /* 底部外边距 */
+}
+
+.tip-block {   /*提示块样式*/
+    background-color: rgba(0, 122, 204, 0.1); /* 半透明蓝色背景 */
+    padding: 20px 25px;  /* 内边距 */
+    border-left: 5px solid var(--accent-blue); /* 左侧边框，蓝色 */
+    margin: 25px 0;      /* 上下外边距 */
+    border-radius: 0 6px 6px 0; /* 圆角：右上、右下、左下 */
+}
+
+.tip-block ul, .tip-block ol {   /* 提示块内的列表样式 */
+    padding-left: 20px;  /* 左侧内边距稍小 */
+}
+
+.note {   /* 注意/警告文本样式 */
+    color: var(--accent-red); /* 文字颜色使用红色 */
+    font-weight: bold;   /* 字体加粗 */
+    margin: 10px 0;      /* 上下外边距 */
+}
+em {   /* 强调文本样式 */
+    color:rgb(240, 148, 148); /* 颜色使用强调色 */
+    font-style: italic;  /* 斜体 */
+}
+strong {   /* 强调文本样式 */
+    color:rgb(189, 167, 167); /* 颜色使用强调色 */
+    font-weight: 500;    /* 中等加粗 */
+}
+span {   /* 强调文本样式 */
+    color: var(--text-accent); /* 文字颜色使用强调色 */
+    font-weight: 500;    /* 中等加粗 */
+}
+
+@media (max-width: 768px) {   /* 响应式设计 - 适配移动设备*/
+    /* 移动设备：屏幕宽度小于768像素时应用以下样式 */
+    .content {
+        padding: 15px;   /* 减小内边距 */
+    }
+    
+    section {
+        padding: 20px;   /* 减小内边距 */
+        margin-bottom: 40px; /* 减小底部外边距 */
+    }
+    
+    .sidebar {
+        width: 250px;    /* 减小侧边栏宽度 */
+    }
+    
+    .main-nav {
+        padding: 0 15px; /* 减小导航栏内边距 */
+    }
+    
+    .main-nav .logo {
+        margin-right: 20px; /* 减小Logo右侧外边距 */
+        font-size: 1.2rem;  /* 减小字体大小 */
+    }
+    
+    .main-nav-links {
+        gap: 10px;       /* 减小导航链接间距 */
+    }
+    
+    .main-nav-links a {
+        padding: 6px 12px; /* 减小内边距 */
+        font-size: 0.9rem; /* 减小字体大小 */
+    }
+}
+   

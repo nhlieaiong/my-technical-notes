@@ -1,0 +1,2948 @@
+<!DOCTYPE html>  <!-- HTML5文档类型声明 -->
+<html lang="zh-CN">  <!-- 设置文档语言为简体中文 -->
+
+<head>  <!-- 文档头部，包含元数据和样式 -->
+    <meta charset="UTF-8">  <!-- 字符编码声明，确保中文字符正确显示 -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- 响应式视口设置 -->
+    <title>我的笔记</title>  <!-- 页面标题，显示在浏览器标签页上 -->
+    
+    <link rel="stylesheet" href="./soft/我的技术笔记.css">
+</head>
+
+<body>  <!-- 页面主体开始 -->
+ 
+    <nav class="main-nav">   <!-- 主导航栏  固定在页面顶部，包含网站Logo和主要技术分类链接 -->
+        <!-- 网站Logo -->
+        <div class="logo">📚 我的笔记</div>
+        <!-- 主导航链接列表 -->
+        <ul class="main-nav-links">
+            <li><a href="#html-section">HTML</a></li>  <!-- HTML技术分类链接 -->
+            <li><a href="#plc-section">PLC</a></li>  <!-- PLC技术分类链接 -->
+            <li><a href="#pc-section">Computer</a></li>  <!-- 电脑技术分类链接 -->
+        </ul>
+    </nav>
+    
+    <nav class="sub-nav" id="subNav">   <!--副导航栏  粘性定位，显示当前章节内的子分类（h3标题）默认隐藏，进入对应章节时显示-->
+        <!-- 副导航链接容器，由JavaScript动态生成内容 -->
+        <ul class="sub-nav-links" id="subNavLinks">
+            <!-- 内容由JavaScript动态生成 -->
+        </ul>
+    </nav>
+ 
+    <div class="sidebar-hover-area" id="sidebarHoverArea"></div>  <!--侧边栏悬停区域 鼠标移入时显示侧边栏-->
+    
+    <aside class="sidebar" id="sidebar">  <!-- 侧边栏导航 默认隐藏，鼠标悬停在右侧时显示-->
+     
+        <div class="sidebar-header">   <!-- 侧边栏头部，包含标题 -->
+            <h3 id="sidebarTitle">目录</h3>
+        </div>
+        <nav class="sidebar-nav" id="sidebarNav"> 
+             <!-- 侧边栏导航内容，由JavaScript动态生成 -->
+        </nav>
+    </aside>
+    
+    <main class="content">  <!--主要内容区域 包含所有技术章节和具体内容-->
+        <section id="html-section">   <!--HTML技术章节 id用于锚点链接-->
+            <h2>HTML</h2>  <!-- 章节主标题 -->
+            <article>  <!-- 章节具体内容 -->
+                <h3 id="html4">HTML4</h3> <!-- HTML4子标题 -->
+                <div>     <!-- HTML4子分类 -->
+                    <h4 id="html-standard-structure">HTML标准结构</h4>
+                    <div class="code-container">  <!-- 预格式化代码块 -->
+                        <pre>
+                            &lt;!DOCTYPE html&gt;
+                            &lt;html lang="zh-CN"&gt;
+                                &lt;head&gt;
+                                    &lt;meta charset="UTF-8"&gt;
+                                    &lt;title&gt;我是一个标题&lt;/title&gt;
+                                &lt;/head&gt;
+                                &lt;body&gt;
+                                
+                                &lt;/body&gt;
+                            &lt;/html&gt;
+                        </pre>
+                    </div>
+                    
+                    <!-- 全局属性技术点 -->
+                    <h4 id="global-attributes">全局属性</h4>
+                    <div>
+                        <!-- 表格：展示全局属性 -->
+                        <table>
+                            <!-- 表格标题 -->
+                            <caption>全局属性</caption>
+                            <!-- 表格头部 -->
+                            <thead>
+                                <!-- 表格行 -->
+                                <tr>
+                                    <!-- 表头单元格 -->
+                                    <th>属性名</th>
+                                    <th>含义</th>
+                                </tr>
+                            </thead>
+                            <!-- 表格主体 -->
+                            <tbody>
+                                <!-- id属性行 -->
+                                <tr>
+                                    <!-- 属性名称单元格 -->
+                                    <td>id</td>
+                                    <!-- 属性说明单元格 -->
+                                    <td>
+                                        给标签指定唯一标识
+                                        <!-- 注意提示 -->
+                                        <div class="tip-block">注意：id是不能重复的</div> 
+                                        作用：可以让label标签与表单控件相关联；也可以与 CSS、JavaScript配合使用
+                                    </td>
+                                </tr>
+                                <!-- class属性行 -->
+                                <tr>
+                                    <td>class</td>
+                                    <td>给标签指定类名，随后通过CSS就可以给标签设置样式</td>
+                                </tr>
+                                <!-- style属性行 -->
+                                <tr>
+                                    <td>style</td>
+                                    <td>给标签设置CSS样式</td>
+                                </tr>
+                                <!-- dir属性行 -->
+                                <tr>
+                                    <td>dir</td>
+                                    <td>内容的方向，值: ltr、rtl</td>
+                                </tr>
+                                <!-- title属性行 -->
+                                <tr>
+                                    <td>title</td>
+                                    <td>给标签设置一个文字提示，一般超链接和图片用得比较多</td>
+                                </tr>
+                                <!-- lang属性行 -->
+                                <tr>
+                                    <td>lang</td>
+                                    <td>给标签指定语言</td>
+                                </tr>
+                            </tbody>
+                            <tfoot>
+                                <tr>
+                                    <th colspan="2">完整的全局属性，请参考：https://developer.mozilla.org/zh-CN/docs/Web/HTML/Reference/Global_attributes</th>
+                                </tr>
+                            </tfoot>
+                        </table>
+                    </div>
+
+                    <!-- 排版标签技术点 -->
+                    <h4 id="layout-tags">排版标签</h4>
+                    <div>
+                        <!-- 排版标签表格 -->
+                        <table>
+                            <caption>排版标签</caption>
+                            <thead>
+                                <tr>
+                                    <th>标签名</th>
+                                    <th>标签含义</th>
+                                    <th>单/双标签</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- h1-h6标签行 -->
+                                <tr>
+                                    <td>h1-h6</td>
+                                    <td>标题</td>
+                                    <td>双</td>
+                                </tr>
+                                <!-- p标签行 -->
+                                <tr>
+                                    <td>p</td>
+                                    <td>段落</td>
+                                    <td>双</td>
+                                </tr>
+                                <!-- div标签行 -->
+                                <tr>
+                                    <td>div</td>
+                                    <td>无含义</td>
+                                    <td>双</td>
+                                </tr>
+                            </tbody>
+                            <!-- 表格脚注 -->
+                            <tfoot>
+                                <!-- 跨3列的单元格 -->
+                                <td colspan="3">
+                                    无含义标签等同包装袋
+                                </td>
+                            </tfoot>
+                        </table>
+                        <!-- 提示块 -->
+                        <div class="tip-block">
+                            <ul>
+                                <li>h1最好写一个，h2~h6 能适当多写。</li>
+                                <li>h1~h6 不能互相嵌套</li>
+                                <li>p标签里面不能有h1~h6 、p、div</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- 文本标签技术点 -->
+                    <h4 id="text-tags">文本标签</h4>
+                    <div>
+                        <table><!--常用的文本标签-->
+                            <caption>常用的文本标签</caption><!--标题-->
+                            <thead>
+                                <tr>
+                                    <th>标签名</th>
+                                    <th>标签语义</th>
+                                    <th>单/双标签</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>em</td>
+                                    <td>着重阅读的内容</td>
+                                    <td>双</td>
+                                </tr>
+                                <tr>
+                                    <td>strong</td>
+                                    <td>十分重要内容</td>
+                                    <td>双</td>
+                                </tr>
+                                <tr>
+                                    <td>span</td>
+                                    <td>无语义，等同包装袋</td>
+                                    <td>双</td>
+                                </tr>
+                                <tr>
+                                    <td>br</td>
+                                    <td>换行</td>
+                                    <td>单</td>
+                                </tr>
+                                <tr>
+                                    <td>hr</td>
+                                    <td>分隔</td>
+                                    <td>单</td>
+                                </tr>
+                                <tr>
+                                    <td>pre</td>
+                                    <td>按原文显示（例：嵌入代码）</td>
+                                    <td>双</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <table><!--不常用的文本标签-->
+                            <caption>不常用的文本标签</caption>
+                            <thead>
+                                <tr>
+                                    <th>标签名</th>
+                                    <th>标签语义</th>
+                                    <th>单/双标签</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>cite</td>
+                                    <td>作品标题</td>
+                                    <td>双</td>
+                                </tr>
+                                <tr>
+                                    <td>dfn</td>
+                                    <td>特殊术语或专属名词</td>
+                                    <td>双</td>
+                                </tr>
+                                <tr>
+                                    <td>del与ins</td>
+                                    <td>删除与插入的文本</td>
+                                    <td>双</td>
+                                </tr>
+                                <tr>
+                                    <td>sub与sup</td>
+                                    <td>下标与上标文字</td>
+                                    <td>双</td>
+                                </tr>
+                                <tr>
+                                    <td>code</td>
+                                    <td>一段代码</td>
+                                    <td>双</td>
+                                </tr>
+                                <tr>
+                                    <td>samp</td>
+                                    <td>提取某些内容</td>
+                                    <td>双</td>
+                                </tr>
+                                <tr>
+                                    <td>kbd</td>
+                                    <td>键盘文本</td>
+                                    <td>双</td>
+                                </tr>
+                                <tr>
+                                    <td>abbr</td>  
+                                    <td>缩写，最好配合上title属性</td>
+                                    <td>双</td>
+                                </tr>
+                                <tr>
+                                    <td>bdo</td>
+                                    <td>更改文本方向，配合dir，可选值:ltr（默认值）、rtl</td>
+                                    <td>双</td>
+                                </tr>
+                                <tr>
+                                    <td>var</td>
+                                    <td>标记变量，可与code一起用</td>
+                                    <td>双</td>
+                                </tr>
+                                <tr>
+                                    <td>small</td>
+                                    <td>附属细则，例如：包括版权、法律文本。</td>
+                                    <td>双</td>
+                                </tr>
+                                <tr>
+                                    <td>b</td>
+                                    <td>摘要中的关键字、评论中的产品名称。</td>
+                                    <td>双</td>
+                                </tr>
+                                <tr>
+                                    <td>i</td>
+                                    <td>本是人物的思想语言。现多用于呈现字体图标</td>
+                                    <td>双</td>
+                                </tr>
+                                <tr>
+                                    <td>u</td>
+                                    <td>与正常内容有反差，例：错的单词、不合适的描述等。</td>
+                                    <td>双</td>
+                                </tr>
+                                <tr>
+                                    <td>q和blockquote</td>
+                                    <td>短和长引用</td>
+                                    <td>双</td>
+                                </tr>
+                                <tr>
+                                    <td>address</td>
+                                    <td>地址信息</td>
+                                    <td>双</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <!-- 提示块 -->
+                        <div class="tip-block">
+                            <ul>
+                                <li>div是大包装袋，span是小包装袋</li>
+                                <li>不要用br来增加文本之间的行间隔，应使用p元素，或 CSS margin 属性。</li>
+                                <li>hr的语义是分隔，如果不想要语义，只是想画一条水平线，那么应当使用CSS完成。</li>
+                                <li>blockquote 与 address是块级元素，其他的文本标签，都是行内元素。</li>
+                                <li>语义感不强的标签，很少使用，例如：small、b、u、q、blockquote</li>
+                                <li>主要记住h1~h6、p、div、em、strong、span</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- 图片标签技术点 -->
+                    <h4 id="image-tags">图片标签</h4>
+                    <div>
+                        <table><!--图片标签-->
+                            <caption>图片标签</caption>
+                            <thead>
+                                <tr>
+                                    <th colspan="4">基本使用</th>
+                                </tr>                
+                                <tr>
+                                    <th>标签名</th>
+                                    <th>标签语义</th>
+                                    <th>常用属性</th>
+                                    <th>单/双标签</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>img</td>
+                                    <td>图片</td>
+                                    <td>
+                                        <div>src ：图片路径</div>
+                                        <div>alt ：图片描述</div>
+                                        <div>width ：图片宽度，单位是像素</div>
+                                        <div>height ：图片高度， 单位是像素</div>
+                                    </td>
+                                    <td>单</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <table><!--常见图片格式-->
+                            <caption>常见图片格式</caption>
+                            <thead>
+                                <tr>
+                                    <th>格式</th>
+                                    <th>特点</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>jpg</td>
+                                    <td>颜色丰富，占空间小，用于要求不高的场景</td>
+                                </tr>
+                                <tr>
+                                    <td>png</td>
+                                    <td>颜色丰富，支持透明背景</td>
+                                </tr>
+                                <tr>
+                                    <td>bmp</td>
+                                    <td>颜色丰富、细节更多，用于要求极高的场景</td>
+                                </tr>
+                                <tr>
+                                    <td>gif</td>
+                                    <td>支持简单透明背景、支持动态图</td>
+                                </tr>
+                                <tr>
+                                    <td>webp</td>
+                                    <td>谷歌的格式，具备上述几种格式的优点，但兼容性不太好</td>
+                                </tr>
+                                <tr>
+                                    <td>base64</td>
+                                    <td>
+                                        <div>一串特殊的文本，要通过浏览器打开</div>
+                                        <div>直接作为img标签的src属性的值即可</div>
+                                        <div>不受文件位置的影响</div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table> 
+                    </div>
+
+                    <!-- 路径的分类 -->
+                    <h4 id="path-types">路径的分类</h4>
+                    <div> 
+                        <table><!--路径的分类-->
+                            <thead>
+                                <tr>
+                                    <th colspan="2">路径的分类</th>
+                                </tr>
+                                <tr>
+                                    <th>符号</th>
+                                    <th>含义</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>./</td>
+                                    <td>同级（相对路径中可不写）</td>
+                                </tr>
+                                <tr>
+                                    <td>/</td>
+                                    <td>下一级</td>
+                                </tr>
+                                <tr>
+                                    <td>../</td>
+                                    <td>上一级</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!--超链接 与 跳转,唤醒指定应用-->
+                    <h4 id="hyperlink">超链接</h4>
+                    <div> 
+                        <table>
+                            <caption>超链接</caption>
+                            <thead>
+                                <tr>
+                                    <th>标签名</th>
+                                    <th>标签语义</th>
+                                    <th>常用属性</th>
+                                    <th>单/双标签</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>a</td>
+                                    <td>超链接</td>
+                                    <td>
+                                        <div>href ： 指定要跳转到的具体目标。</div>
+                                        <div>target ： 控制跳转时如何打开页面</div>
+                                        <div> _self ：在本窗口打开</div>
+                                        <div> _blank ：在新窗口打开</div>
+                                        <div>id ： 元素的唯一标识，可用于设置锚点</div>
+                                        <div>name ： 元素的名字，写在a标签中，也能设置锚点</div>
+                                    </td>
+                                    <td>双</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <ol>   <!--跳转与唤醒指定应用-->
+                            <li>
+                                跳转到页面
+                                <dl>
+                                    <dt>跳转到其他网页并在新窗口打开</dt>
+                                    <dd><a href="https://www.jd.com/" target="_blank">去京东</a></dd>
+                                    <dt>跳转本地网页并在当前窗口打开</dt>
+                                    <dd><a href="./04_HTML基本结构.html" target="_self">去看基本结构</a></dd>
+                                </dl>
+                            </li>
+                            <li>
+                                跳转到锚点（网页中的一个标记点。）
+                                <ul>
+                                    <li>
+                                        第一步：设置锚点
+                                        <dl>
+                                            <dt>第一种方式：a标签配合name属性 </dt>
+                                            <dd><a name="test1"></a></dd>
+                                            <dt>第二种方式：其他标签配合id属性 </dt>
+                                            <dd><div id="test2">我是一个位置</div></dd>
+                                        </dl>
+                                        <div class="tip-block">
+                                         <em>注意点：</em> <br>
+                                        1. 具有href 属性的a标签是超链接，具有 name 属性的a标签是锚点<br>
+                                        2.name和id都是区分大小写的，且id最好别是数字开头。
+                                        </div> 
+                                    </li>
+                                    <li>
+                                        第二步：跳转锚点
+                                        <dl>
+                                            <dt>跳转到test1锚点</dt>
+                                            <dd><a href="#test1">去test1锚点</a></dd>
+                                            <dt>跳转到test2锚点</dt>
+                                            <dd><a href="#test2">去我是一个位置锚点</a></dd>
+                                            <dt>跳到本页面顶部</dt>
+                                            <dd><a href="#">回到顶部</a></dd>
+                                            <dt>跳转到其他页面锚点 </dt>
+                                            <dd><a href="demo.html#test1">去demo.html页面的test1锚点</a></dd>
+                                            <dt>刷新本页面</dt>
+                                            <dd><a href="">刷新本页面</a></dd>
+                                            <dt>执行一段js,如果还不知道执行什么，可以留空，javascript:;</dt>
+                                            <dd><a href="javascript:alert(1);">点我弹窗</a></dd>
+                                        </dl>
+                                    </li>
+                                </ul>
+                            </li>
+                            <li>
+                                唤起指定应用
+                                <dl>
+                                    <dt>唤起设备拨号</dt>
+                                    <dd><a href="tel:10010">电话联系</a></dd>
+                                    <dt>唤起设备发送邮件</dt>
+                                    <dd><a href="mailto:10010@qq.com">邮件联系</a></dd>
+                                    <dt>唤起设备发送短信 </dt>
+                                    <dd><a href="sms:10086">短信联系</a></dd>
+                                </dl>
+                            </li>
+                        </ol>
+                    </div>
+
+                    <!--列表-->
+                    <h4 id="list">列表</h4>
+                    <div>
+                        <table>
+                            <caption>列表</caption>
+                            <thead>
+                                <tr>
+                                    <th>名称</th>
+                                    <th>标签</th>
+                                    <th>概念</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>有序列表</td>
+                                    <td>ol</td>
+                                    <td>有顺序或侧重顺序的</td>
+                                </tr>
+                                <tr>
+                                    <td>无序列表</td>
+                                    <td>ul</td>
+                                    <td>无顺序或不侧重顺序</td>
+                                </tr>
+                                <tr>
+                                    <td>自定义列表</td>
+                                    <td>dl</td>
+                                    <td>包含术语名称以及术语描述</td>
+                                </tr>
+                                <tr>
+                                    <td>有无序列表的内容或成员</td>
+                                    <td>li</td>
+                                    <td>签最好写在 ul 或 ol 中</td>
+                                </tr>
+                                <tr>
+                                    <td>自定义列表的内容或成员</td>
+                                    <td>dt和dd</td>
+                                    <td>术语名称和术语描述</td>
+                                </tr>
+                            </tbody>
+                        </table>   
+                    </div>
+
+                    <!-- 表格 -->
+                    <h4 id="table-section">表格</h4>
+                    <div>
+                        <ol>
+                            <li>
+                                基本结构
+                                <ol>
+                                    <li>一个完整的表格由：表格标题、表格头部、表格主体、表格脚注，四部分组成</li>
+                                    <li>
+                                        表格涉及到的标签：
+                                        <ul>
+                                            <li>table：表格</li>
+                                            <li>caption：表格标题</li>
+                                            <li>thead：表格头部</li>
+                                            <li>表格主体</li>
+                                            <li>tfoot：表格脚注</li>
+                                            <li>tr：每一行</li>
+                                            <li>th和td：分别是头部和主体脚注的单元格</li>
+                                        </ul>
+                                    </li>
+                                </ol>
+                            </li>
+                            <li>
+                                常用属性
+                                <table>
+                                    <caption>表格的常用属性</caption>
+                                    <thead>
+                                        <tr>
+                                            <th>标签名</th>
+                                            <th>标签语义</th>
+                                            <th>常用属性</th>
+                                            <th>单/双标签</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>table</td>
+                                            <td>表格</td>
+                                            <td>
+                                                <div>width：设置表格宽度。</div>
+                                                <div>height：设置表格最小高度</div>
+                                                <div>border ：设置表格边框宽度</div>
+                                                <div>cellspacing： 设置单元格之间的间距</div>
+                                            </td>
+                                            <td>双</td>
+                                        </tr>
+                                        <tr>
+                                            <td>thead</td>
+                                            <td>表格头部</td>
+                                            <td>
+                                                <div>height：设置表格头部高度</div>
+                                                <div>
+                                                    align： 设置单元格的水平对齐方式
+                                                    <ul>
+                                                        <li>left：左对齐</li>
+                                                        <li>center：中间对齐</li>
+                                                        <li>right：右对齐</li>
+                                                    </ul>
+                                                </div>
+                                                <div>
+                                                    valign：
+                                                    <ul>
+                                                        <li>top：顶部对齐</li>
+                                                        <li>middle：中间对齐</li>
+                                                        <li>bottom：底部对齐</li>
+                                                    </ul>
+                                                </div>
+                                            </td>
+                                            <td>双</td>
+                                        </tr>
+                                        <tr>
+                                            <td>tbody</td>
+                                            <td>表格主题</td>
+                                            <td>与thead相同</td>
+                                            <td>双</td>
+                                        </tr>
+                                        <tr>
+                                            <td>tr</td>
+                                            <td>行</td>
+                                            <td>与thead相同</td>
+                                            <td>双</td>
+                                        </tr>
+                                        <tr>
+                                            <td>tfoot</td>
+                                            <td>表格脚注</td>
+                                            <td>与thead相同</td>
+                                            <td>双</td>
+                                        </tr>
+                                        <tr>
+                                            <td>th</td>
+                                            <td>表头单元格</td>
+                                            <td>
+                                                <ul>
+                                                    <li>width：单元格的宽度，同列单元格全都受影响</li>
+                                                    <li>heigth：单元格的高度，同行单元格全都受影响</li>
+                                                    <li>align：设置单元格的水平对齐方式</li>
+                                                    <li>valign：设置单元格的垂直对齐方式</li>
+                                                    <li>rowspan：指定要跨的行数</li>
+                                                    <li>colspan：指定要跨的列数</li>
+                                                </ul>
+                                            </td>
+                                            <td>双</td>
+                                        </tr>
+                                        <tr>
+                                            <td>td</td>
+                                            <td>主题和脚注的单元格</td>
+                                            <td>常用属性与th相同</td>
+                                            <td>双</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </li>
+                            <li>
+                                跨行跨列
+                                <ol>
+                                    <li>rowspan ：指定要跨的行数</li>
+                                    <li>colspan ：指定要跨的列数</li>
+                                </ol>
+                            </li>
+                        </ol>    
+                    </div>
+
+                    <!--表单-->
+                    <h4 id="form-section">表单</h4>
+                    <div>
+                        <div class="tip-block">概念：一个包含交互的区域，用于收集用户提供的数据。</div>
+                        <table>
+                            <caption>表单的常用属性</caption>
+                            <thead>
+                                <tr>
+                                    <th>标签名</th>
+                                    <th>标签语义</th>
+                                    <th>常用属性</th>
+                                    <th>单/双标签</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>form</td>
+                                    <td>表单</td>
+                                    <td>
+                                        <div>action：用于指定表单的提交地址（要与后端人员沟通后定）</div>
+                                        <div>target：常用值_self和_blank ：在本窗口和新窗口打开</div>
+                                        <div>method：用于控制表单的提交(请求)方式，值：get、post</div>
+                                    </td>
+                                    <td>双</td>
+                                </tr>
+                                <tr>
+                                    <td>input</td>
+                                    <td>输入框</td>
+                                    <td>
+                                        <div>type：设置输入框的类型</div>
+                                        <div>name：用于指定提交数据的名字</div>
+                                    </td>
+                                    <td>单</td>
+                                </tr>
+                                <tr>
+                                    <td>button</td>
+                                    <td>按钮</td>
+                                    <td>暂时不涉及</td>
+                                    <td>双</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <table>
+                            <caption>input的属性</caption>
+                            <thead>
+                                <tr>
+                                    <th>名称</th>
+                                    <th>用途</th>
+                                    <th>定义</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td> &lt;input type=“text”&gt;</td>
+                                    <td>文本输入框</td>
+                                    <td>
+                                        <div>name：数据名称</div>
+                                        <div>value：输入框的默认输入值</div>
+                                        <div>maxlength：输入框最大可输入长度</div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td> &lt;input type=“password”&gt;</td>
+                                    <td>密码输入框</td>
+                                    <td>
+                                        <div>name：数据名称</div>
+                                        <div>value：默认输入值()一般不用</div>
+                                        <div>maxlength：输入的最大长度</div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        &lt;input type="radio" name="sex" value="female"&gt;女<br>
+                                        &lt;input type="radio" name="sex" value="male"&gt;男
+                                    </td>
+                                    <td>单选框</td>
+                                    <td>
+                                        <div>name：数据名称 多个radio的name属性值要保持一致</div>
+                                        <div>value：提交的数据值</div>
+                                        <div>checked：让该单选按钮默认选中</div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        &lt;input type="checkbox" name="hobby" value="smoke"&gt;抽烟<br>
+                                        &lt;input type="checkbox" name="hobby" value="drink"&gt;喝酒<br>
+                                        &lt;input type="checkbox" name="hobby" value="perm"&gt;烫头
+                                    </td>
+                                    <td>复选框</td>
+                                    <td>
+                                        name：数据的名称<br>
+                                        value：提交的数据值<br>
+                                        checked：让该复选按钮默认选中
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        &lt;input type="hidden" name="tag" value="100"&gt;<br>
+                                        用户不可见的一个输入区域，作用是： 提交表单的时候，携带一些固定的数据。
+                                    </td>
+                                    <td>隐藏域</td>
+                                    <td>
+                                        name：指定数据的名称<br>
+                                        value：指定的是真正提交的数据
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        &lt;input type="submit" value="点我提交表单" &gt;<br>
+                                        &lt;button&gt;点我提交表单&lt;/button&gt;
+                                    </td>
+                                    <td>提交按钮</td>
+                                    <td>
+                                        button 标签 type 属性的默认值是 submit<br>
+                                        button不要指定name 属性<br>
+                                        input标签编写的按钮，使用value属性指定按钮文字
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        &lt;input type="reset" value="点我重置" &gt;<br>
+                                        &lt;button type="reset"&gt;点我重置&lt;/button&gt;
+                                    </td>
+                                    <td>重置按钮</td>
+                                    <td>
+                                        button不要指定name 属性<br>
+                                        input标签编写的按钮，使用value属性指定按钮文字
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        &lt;input type="button"" value="普通按钮" &gt;<br>
+                                        &lt;button type="button"&gt;普通按钮&lt;/button&gt;
+                                    </td>
+                                    <td>普通按钮</td>
+                                    <td>
+                                        普通按钮的type值为button，若不写type值是submit会引起表单的提交
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        &lt;textarea name="msg" rows="22" cols="3">我是文本域&gt;&lt;/textarea&gt;
+                                    </td>
+                                    <td>文本域</td>
+                                    <td>
+                                        name： 指定数据名称
+                                        rows：指定默认显示的行数，会影响文本域的高度<br>
+                                        cols：指定默认显示的列数，会影响文本域的宽度<br>
+                                        disabled： 设置表单控件不可用
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        &lt;select name="from"&gt;<br>
+                                        &lt;option value="黑"&gt;黑龙江&lt;/option&gt;<br>
+                                        &lt;option value="辽"&gt;辽宁&lt;/option&gt;<br>
+                                        &lt;option value="吉"&gt;吉林&lt;/option&gt;<br>
+                                        &lt;option value="粤" selected&gt;广东&lt;/option&gt;<br>
+                                        &lt;/select&gt;
+                                    </td>
+                                    <td>下拉框</td>
+                                    <td>
+                                        name：指定数据的名称<br>
+                                        option标签设置value：提交的数据的值；如没value,提交的是option中间的文字<br>
+                                        selected：表示默认选中<br>
+                                        disabled： 设置整个下拉框不可用
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        input 、textarea 、button 、select 、option 都可以设置disabled属性<br>
+                                        &lt;input disabled type="text" name="account" value="张三" maxlength="10"&gt;
+                                    </td>
+                                    <td>禁用表单控件</td>
+                                    <td>
+                                        disabled：设置了既可禁用此表单控件<br>
+                                        示例中“张三”的名字不能改了
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        &lt;label for="要关联的id号"&gt;账户&lt;/label&gt;<br>
+                                        &lt;input id="要关联的id号" type="text" name="account" maxlength="10"&gt;<br>
+                                        &lt;label&gt;<br>
+                                            密码：<br>
+                                            &lt;input type="password" name="pwd" maxlength="6"&gt;<br>
+                                        &lt;/label&gt;<br>
+                                        <label for="要关联的id号">账户</label>
+                                        <input id="要关联的id号" type="text" name="account" maxlength="10">
+                                        <label>
+                                            密码：
+                                            <input type="password" name="pwd" maxlength="6">
+                                        </label>
+                                    </td>
+                                    <td>label 获取焦点</td>
+                                    <td>
+                                        第一种写法：“账户”用label标签包起来，for的值是要关联输入框的id号<br>
+                                        第二种写法：用label标签把整个的“密码”和输入框都包起来，就不用for属性了
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td colspan="2">
+                                        <pre>
+&lt;fieldset>
+ &lt;legend&gt;主要信息&lt;/legend&gt;
+ &lt;label for="vh"&gt;账户：&lt;/label&gt;
+ &lt;input id="vh" type="text" name="account" maxlength="10"&gt;&lt;br&gt;
+ &lt;label&gt;
+  密码：
+  &lt;input id="mima" type="password" name="pwd" maxlength="6"&gt;
+ &lt;/label&gt;
+ &lt;br&gt;
+  性别：
+ &lt;input type="radio" name="gender" value="male" id="nan"&gt;
+ &lt;label for="nan"&gt;男&lt;/label&gt; 
+ &lt;label&gt;
+  &lt;input type="radio" name="gender" value="female" id="nv"&gt;女
+ &lt;/label&gt;
+&lt;/fieldset&gt;
+                                        </pre>
+                                    </td>
+                                    <td>
+                                        表单控件分组: <br>
+                                        fieldset 可以为表单控件分组；legend 标签是分组的标题<br>
+                                        <hr> 
+                                        <fieldset> <!--表单控件分组 示例-->
+                                            <legend>主要信息</legend>
+                                            <label for="zhanghu">账户：</label>
+                                            <input id="zhanghu" type="text" name="account" maxlength="10"><br>
+                                            <label>
+                                                密码：
+                                                <input id="mima" type="password" name="pwd" maxlength="6">
+                                            </label>
+                                            <br>
+                                            性别：
+                                            <input type="radio" name="gender" value="male" id="nan">
+                                            <label for="nan">男</label> 
+                                            <label>
+                                                <input type="radio" name="gender" value="female" id="nv">女
+                                            </label>
+                                        </fieldset>
+                                    </td>
+                                </tr>
+                                 <tr>
+                                    <td>
+                                        iframe
+                                    </td>
+                                    <td>框架标签</td>
+                                    <td>
+                                       在网页中嵌入其他文件<br>
+                                        name ：框架名字，可以与target 属性配合<br>
+                                        width ： 框架的宽<br>
+                                        height ： 框架的高度<br>
+                                        frameborder ：是否显示边框，值：0或者1 <br>
+                                        实际应用：1. 在网页中嵌入广告<br>    
+                                        2. 与超链接或表单的 target 配合，展示不同的内容。                                
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- HTML实体 -->
+                    <h4 id="html-entities">HTML实体</h4>
+                    <div>
+                        <table>
+                            <caption>常见字符实体总结</caption>
+                            <thead>
+                                <tr>
+                                    <th>实体</th>
+                                    <th>描述</th>
+                                    <th>实体名称</th>
+                                    <th>实体编号</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>&lt;</td>
+                                    <td>小于</td>
+                                    <td>&amp;lt;</td>
+                                    <td>&amp;#60;</td>
+                                </tr>
+                                <tr>
+                                    <td>&gt;</td>
+                                    <td>大于</td>
+                                    <td>&amp;gt;</td>
+                                    <td>&amp;#62;</td>
+                                </tr>
+                                <tr>
+                                    <td>&amp;</td>
+                                    <td>与</td>
+                                    <td>&amp;amp;</td>
+                                    <td>&amp;#38;</td>
+                                </tr>
+                                <tr>
+                                    <td>&nbsp;</td>
+                                    <td>空格</td>
+                                    <td>&amp;nbsp;</td>
+                                    <td>&amp;#160;</td>
+                                </tr>
+                                <tr>
+                                    <td>&quot;</td>
+                                    <td>引号</td>
+                                    <td>&amp;quot;</td>
+                                    <td>&amp;#34;</td>
+                                </tr>
+                                <tr>
+                                    <td>&apos;</td>
+                                    <td>撇号</td>
+                                    <td>&amp;apos;</td>
+                                    <td>&amp;#39;</td>
+                                </tr>
+                                <tr>
+                                    <td>&copy;</td>
+                                    <td>版权</td>
+                                    <td>&amp;copy;</td>
+                                    <td>&amp;#169;</td>
+                                </tr>
+                                <tr>
+                                    <td>&reg;</td>
+                                    <td>注册商标</td>
+                                    <td>&amp;reg;</td>
+                                    <td>&amp;#174;</td>
+                                </tr>
+                                <tr>
+                                    <td>&trade;</td>
+                                    <td>商标</td>
+                                    <td>&amp;trade;</td>
+                                    <td>&amp;#8482;</td>
+                                </tr>
+                                <tr>
+                                    <td>&deg;</td>
+                                    <td>度</td>
+                                    <td>&amp;deg;</td>
+                                    <td>&amp;#176;</td>
+                                </tr>
+                                <tr>
+                                    <td>&plusmn;</td>
+                                    <td>正负号</td>
+                                    <td>&amp;plusmn;</td>
+                                    <td>&amp;#177;</td>
+                                </tr>
+                                <tr>
+                                    <td>&times;</td>
+                                    <td>乘号</td>
+                                    <td>&amp;times;</td>
+                                    <td>&amp;#215;</td>
+                                </tr>
+                                <tr>
+                                    <td>&divide;</td>
+                                    <td>除号</td>
+                                    <td>&amp;divide;</td>
+                                    <td>&amp;#247;</td>
+                                </tr>
+                                <tr>
+                                    <td>&cent;</td>
+                                    <td>分</td>
+                                    <td>&amp;cent;</td>
+                                    <td>&amp;#162;</td>
+                                </tr>
+                                <tr>
+                                    <td>&pound;</td>
+                                    <td>镑</td>
+                                    <td>&amp;pound;</td>
+                                    <td>&amp;#163;</td>
+                                </tr>
+                                <tr>
+                                    <td>&yen;</td>
+                                    <td>圆</td>
+                                    <td>&amp;yen;</td>
+                                    <td>&amp;#165;</td>
+                                </tr>
+                                <tr>
+                                    <td>&euro;</td>
+                                    <td>欧元</td>
+                                    <td>&amp;euro;</td>
+                                    <td>&amp;#8364;</td>
+                                </tr>
+                                <tr>
+                                    <td>&laquo;</td>
+                                    <td>左引号</td>
+                                    <td>&amp;laquo;</td>
+                                    <td>&amp;#171;</td>
+                                </tr>
+                                <tr>
+                                    <td>&raquo;</td>
+                                    <td>右引号</td>
+                                    <td>&amp;raquo;</td>
+                                    <td>&amp;#187;</td>
+                                </tr>
+                                <tr>
+                                    <td>&acute;</td>
+                                    <td>反引号</td>
+                                    <td>&amp;acute;</td>
+                                    <td>&amp;#180;</td>
+                                </tr>
+                            </tbody>
+                            <tfoot>
+                                <tr>
+                                    <td colspan="4">
+                                        完整实体列表，请参考：https://html.spec.whatwg.org/multipage/named-characters.html#named-character-references                                       
+                                    </td>
+                                </tr>
+                            </tfoot>
+                        </table>
+                    </div>
+                    <!-- meta 元信息 -->
+                     <h4 id="meta-data">meta 元信息</h4>
+                     <div>
+                        <dl>
+                            <dt>1. 配置字符编码</dt>
+                            <dd>&lt;meta charset="utf-8"&gt;</dd>
+                            <dt>2. 针对IE浏览器的兼容性配置</dt>
+                            <dd>&lt;meta http-equiv="X-UA-Compatible" content="IE=edge"&gt;</dd>
+                            <dt>3. 配置页面的作者</dt>
+                            <dd>&lt;meta name="author" content="作者"&gt;</dd>
+                            <dt>4. 配置页面的描述</dt>
+                            <dd>&lt;meta name="description" content="描述"&gt;</dd>
+                            <dt>5. 配置页面的关键字</dt>
+                            <dd>&lt;meta name="keywords" content="关键字1,关键字2,关键字3</dd>
+                            <dt>6. 配置页面的主题颜色</dt>
+                            <dd>&lt;meta name="theme-color" content="#ffffff"&gt;</dd>
+                            <dt>7. 配置页面的图标</dt>
+                            <dd>&lt;link rel="icon" href="图标地址"&gt;</dd>
+                            <dt>8. 针对移动端的配置</dt>
+                            <dd>&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;</dd>
+                            <dt>9. 配置网页生成工具</dt>
+                            <dd>&lt;meta name="generator" content="Visual Studio Code"&gt;</dd>
+                            <dt>10.配置定义网页版权信息</dt>
+                            <dd>&lt;meta name="copyright" content="Copyright © 2021"&gt;</dd>
+                            <dt>11.配置网页自动刷新</dt>
+                            <dd>&lt;meta http-equiv="refresh" content="3;url=http://www.baidu.com"&gt;</dd>
+                            <dt>12.针对搜索引擎爬虫配置</dt>
+                            <dd>&lt;meta name="robots" content="此处可选值见下表"&gt;</dd>
+                            <dd>
+                                <table class="table table-bordered">
+                                    <thead>
+                                        <tr>
+                                            <th>值</th>
+                                            <th>含义</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>all</td>
+                                            <td>所有页面</td>
+                                        </tr>
+                                        <tr>
+                                            <td>index</td>
+                                            <td>允许搜索爬虫索引此页面</td>
+                                        </tr>
+                                        <tr>
+                                            <td>follow</td>
+                                            <td>允许搜索爬虫索引此页面的链接</td>
+                                        </tr>
+                                        <tr>
+                                            <td>noindex</td>
+                                            <td>不允许搜索爬虫索引此页面</td>
+                                        </tr>
+                                        <tr>
+                                            <td>nofollow</td>
+                                            <td>不允许搜索爬虫索引此页面的链接</td>
+                                        </tr>
+                                        <tr>
+                                            <td>noarchive</td>
+                                            <td>不允许搜索爬虫索引此页面的存档版本</td>
+                                        </tr>
+                                        <tr>
+                                            <td>noodp</td>
+                                            <td>不允许搜索爬虫索引此页面的描述信息</td>
+                                        </tr>
+                                        <tr>
+                                            <td>noydir</td>
+                                            <td>不允许搜索爬虫索引此页面的目录信息</td>
+                                        </tr>
+                                        <tr>
+                                            <td>nosnippet</td>
+                                            <td>不允许搜索爬虫索引此页面的内容</td>
+                                        </tr>
+                                        <tr>
+                                            <td>unavailable_after</td>
+                                            <td>此页面在指定时间后不可用</td>
+                                        </tr>
+                                        <tr>
+                                            <td>max-snippet</td>
+                                            <td>此页面的索引长度</td>
+                                        </tr>
+                                        <tr>
+                                            <td>max-image-preview</td>
+                                            <td>此页面的索引图片长度</td>
+                                        </tr>
+                                        <tr>
+                                            <td>max-video-preview</td>
+                                            <td>此页面的索引视频长度</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </dd>
+                        </dl>
+                     </div>
+                </div>
+                
+                <!-- HTML5子分类 -->
+                <h3 id="html5">HTML5</h3>
+                <div>
+                    <h4 id="html5-features">HTML5的新特性</h4>
+                    <p>
+                        此处待以后填写
+                    </p>
+                </div>
+                
+                <!-- CSS2子分类 -->
+                <h3 id="css2">CSS2</h3>
+                <div>
+                    <h4 id="css2-basics">CSS2基础</h4>
+                    <div>
+                        <h5 id="css2-summary">CSS简介</h5>
+                        <!-- 编写规范-->
+                        <div>
+                            <ol> 
+                                <li>CSS 的全称为：层叠样式表(cascading Style Sheets )</li>
+                                <li>CSS 也是一种标记语言，用于给HTML结构设置样式，例如：文字大小、颜色、元素宽高等等</li>
+                             </ol>        
+                        </div>            
+                        <h5 id="css2-position">CSS的编写位置</h5>
+                        <div>
+                            <ol>
+                                <li>
+                                    <h6>行内样式</h6>
+                                    <ul>
+                                        <li>写在标签的style属性中，（又称：内联样式）</li>
+                                        <li>语法：&lt;h1 style="color:red;font-size:60px;"&gt;欢迎来到尚硅谷学习&lt;/h1&gt;</li>
+                                        <li>
+                                            <div class="tip-block">
+                                                <em>注意点 :</em><br>
+                                                <ol>
+                                                    <li>style 属性的值不能随便写，写要符合CSS语法规范，是名:值;的形式</li>
+                                                    <li>行内样式表，只能控制当前标签的样式，对其他标签无效</li>
+                                                    <li>书写繁琐、样式不能复用、并且没有体现出：结构与样式分离 的思想，不推荐大量使用，只有对当前元素添加简单样式时，才偶尔使用</li>
+                                                </ol>
+                                            </div>
+                                        </li>
+                                    </ul>
+                                </li>
+                                <li>
+                                    <h6>内部样式</h6>
+                                    <ul>
+                                        <li>写在html 页面内部，将所有的css代码提取出来，单独放在&lt;style&gt;标签中</li>
+                                        <li>语法：
+<pre>
+    &lt;style&gt;
+        h1{
+            color: red;
+            font-size: 40px;
+        }
+    &lt;/style&gt;    
+</pre>
+                                        </li>
+                                        <li>
+                                            <div class="tip-block">
+                                                <em>注意点:</em>
+                                                <ol>
+                                                    <li>&lt;style&gt;标签理论上可以放在HTML文档的任何地方，但一般都放在&lt;head&gt;标签中</li>
+                                                    <li>此种写法：样式可以复用、代码结构清晰</li>
+                                                </ol>
+                                                <em>存在的问题：</em>
+                                                <ol>
+                                                    <li>并没有实现：结构与样式完全分离</li>
+                                                    <li>多个HTML 页面无法复用样式</li>
+                                                </ol>
+                                            </div>
+                                        </li>
+                                    </ul>
+                                </li>
+                                <li>
+                                    <h6>外部样式</h6>
+                                    <ul>
+                                        <li>写在单独的.css文件中，随后在HTML文件中引入使用</li>
+                                        <li>
+                                            语法：
+                                            <ol>
+                                                <li>新建一个.CSS的文件，把所有css代码放入此中</li>
+                                                <li>
+                                                    在HTML文件中引入.CSS文件
+<pre>
+    &lt;link rel="stylesheet" href="./xxx.css"&gt;
+</pre>
+                                                </li>
+                                            </ol>
+                                        </li>
+                                        <li>
+                                            <div class="tip-block">
+                                                <em>注意点:</em>
+                                                <ol>
+                                                    <li>&lt;link&gt;标签要写在&lt;head&gt;标签中</li>
+                                                    <li>
+                                                        &lt;link&gt;标签属性说明：
+                                                        <ul>
+                                                            <li>href ：引入的文档来自于哪里</li>
+                                                            <li>rel：（relation：关系）说明引入的文档与当前文档之间的关系</li>
+                                                        </ul>
+                                                    </li>
+                                                    <li>外部样式的优势：样式可以复用、结构清晰、可触发浏览器的缓存机制，提高访问速度 ，实现了结构与样式的完全分离</li>
+                                                    <li>实际开发中，几乎都使用外部样式，这是最推荐的使用方式</li>
+                                                </ol>
+                                            </div>
+                                        </li>
+                                    </ul>
+                                </li>
+                            </ol>
+                        </div>
+                        <h5 id="css-specificity">样式表的优先级</h5>
+                        <div>
+                            <ol>
+                                <li>
+                                    <div>优先级规则：行内样式 > 内部样式 = 外部样式</div> 
+                                    <div>同一个样式表中或级别相同的，和编写顺序有关，且：后面的会覆盖前面的</div> 
+                                </li>
+                            </ol>
+                        </div>
+                        <h5 id="css-syntax">CSS语法规范</h5> 
+                        <div>
+                            <li>
+                                <img src="./soft/img/css语法图.jpg" alt="css语法规范" width="600">
+                                <div>CSS语法规范由两部分构成:选择器·声明块</div>
+                            </li>
+                        </div>
+                        <h5 id="css-coding-style">CSS代码风格</h5> 
+                        <div>
+                            <li>
+                                <ul>
+                                    <li>展开风格 —— 开发时推荐，便于维护和调试</li>
+                                    <li>紧凑风格 —— 项目上线时推荐，可减小文件体积</li>
+                                    <li>
+                                    <span>
+                                        项目上线时，我们会通过工具 <strong>webpack</strong> 将【展开风格】的代码，变成【紧凑风格】，这样可以减小文
+                                        件体积，节约网络流量，同时也能让用户打开网页时速度更快。
+                                        </span>
+                                    </li>
+                                </ul>
+                            </li>
+                        </div>
+                    </div>
+                    <h4 id="css-selectors">css的选择器</h4>
+                    <div> 
+                        <ol> 
+                            <li>
+                                <h5 >CSS基本选择器</h5>
+                                <ol>
+                                    <li>
+                                        <h6>通配选择器</h6>
+                                        <dl>
+                                            <dt>作用：</dt>
+                                            <dd>可以选中所有的HTML元素</dd>
+                                            <dt>语法：</dt>
+                                            <dd>
+<pre>
+    *{
+        属性名：属性值；
+    }
+</pre>
+                                            </dd>
+                                            <dt>举例：</dt>
+                                            <dd>
+                                                选中所有元素 使其颜色为orange 字体大小为40像素
+<pre>
+    *{
+        color: orange
+        font-size: 40px;
+    }
+</pre>
+                                            </dd>
+                                            <dt>注意点：</dt>
+                                            <dd>选中所有标签，一般用于清除样式</dd>
+                                        </dl>
+                                    </li>
+                                    <li>
+                                        <h6>元素选择器</h6> 
+                                        <dl>
+                                            <dt>作用：</dt>
+                                            <dd>为页面中 某种元素 统一设置样式</dd>
+                                            <dt>备注：</dt>
+                                            <dd>选中所有同种标签,但无法实现差异化设置</dd>
+                                        </dl>
+                                    </li>
+                                    <li>
+                                        <h6>类选择器</h6>
+                                        <dl>
+                                            <dt>作用：</dt>
+                                            <dd>根据元素的class值，来选中某些元素</dd>
+                                            <dt>语法：</dt>
+                                            <dd>
+<pre>
+    .类名{
+        属性名: 属性值;
+    }
+</pre>
+                                            </dd>
+                                            <div class="tip-block">
+                                                <dt><em>注意点：</em></dt>
+                                                <dd>
+                                                    <ol>
+                                                        <li>元素的class属性不带. , 但css的类选择器要带. 。</li>
+                                                        <li>class值不能用纯数字，尽量用英文与数字的组合，多单子用-连接</li>
+                                                        <li>一个元素只能用一个class属性，但一个class属性能写多个值，要用空格隔开</li>
+                                                    </ol>
+                                                </dd>
+                                            </div>
+                                        </dl>
+                                    </li>
+                                    <li>
+                                        <h6>ID选择器</h6>
+                                        <dl>
+                                            <dt>作用：</dt>
+                                            <dd>根据元素的id属性值，来精准的选中某个元素</dd>
+                                            <dt>语法：</dt>
+                                            <dd>
+<pre>
+    #id值{
+        属性名: 属性值;
+    }
+</pre>
+                                            </dd>
+                                            <div class="tip-block"> 
+                                            <dt><em>注意</em></dt>
+                                                <dd>
+                                                    <ul>
+                                                        <li>id属性值不能以数字开头，不能包含空格，区分大小写</li>
+                                                        <li>一个元素只能拥有一个id 属性，多个元素的id属性值不能相同</li>
+                                                        <li>一个元素可同时拥有id和class属性</li>
+                                                    </ul>
+                                                </dd>
+                                            </div>
+                                        </dl>
+                                    </li>
+                                </ol> 
+                            </li>
+                            <li>
+                                <h5>CSS复合选择器</h5>
+                                <ol>
+                                    <li>
+                                        <h6>交集选择器</h6>
+                                        <dl>
+                                            <dt>作用：</dt>
+                                            <dd>选中同时符合多个条件的元素（条件是与的关系）</dd>
+                                            <dt>语法</dt>
+                                            <dd>选择器1选择器2选择器3...选择器n {属性名: 属性值;}</dd>
+                                            <div class="tip-block">
+                                                <dt><em>注意：</em></dt>
+                                                <dd>
+                                                    <ol>
+                                                        <li>有标签名，标签名必须写在前面（如：p，h1等）</li>
+                                                        <li>id选择器、通配选择器，一般不用，因为没有意义</li>
+                                                        <li>交集选择器中不可能出现两个元素选择器，因为一个元素不可能即是p元素又是span元素。</li>
+                                                        <li>用的最多的交集选择器是：元素选择器配合类名选择器，例如：div.note</li>
+                                                    </ol>
+                                                </dd>
+                                            </div>
+                                        </dl>
+                                    </li>
+                                    <li>
+                                        <h6>并集选择器</h6>
+                                        <dl>
+                                            <dt>作用：</dt>
+                                            <dd>选中多个选择器对应的元素，又称：分组选择器（条件是或的关系）</dd>
+                                            <dt>语法：</dt>
+                                            <dd>选择器1, 选择器2, 选择器3, ... 选择器n {属性名: 属性值;}</dd>
+                                            <div class="tip-block"> 
+                                                <dt><em>注意：</em></dt>
+                                                <dd>
+                                                    <ol>
+                                                        <li>并集选择器，我们一般竖着写</li>
+                                                        <li>任何形式的选择器，都可以作为并集选择器的一部分 </li>
+                                                        <li>并集选择器，通常用于集体声明，可以缩小样式表体积</li>
+                                                    </ol>
+                                                </dd>
+                                            </div>
+                                        </dl>
+                                    </li>
+                                    <li>
+                                        <h6>后代选择器</h6>
+                                        <dl>
+                                            <dt>作用：</dt>
+                                            <dd>选中指定元素中，符合要求的后代元素（指定元素的所有下级和n级下级）</dd>
+                                            <dt>语法：</dt>
+                                            <dd>选择器1  选择器2  选择器3 选择器n {}（先写祖先，再写后代，之间用空格隔开）</dd>
+                                        </dl>
+                                    </li>
+                                    <li>
+                                        <h6>子代选择器</h6>
+                                        <dl>
+                                            <dt>作用：</dt>
+                                            <dd>选中指定元素中，符合要求的子元素（直接下级，先写父再写子）</dd>
+                                            <dt>语法：</dt>
+                                            <dd>选择器1 > 选择器2 > 选择器3 > 选择器n {}</dd>
+                                        </dl>
+                                    </li>
+                                    <li>
+                                        <h6>兄弟选择器</h6>
+                                        <ul>
+                                            <li>
+                                                相邻兄弟选择器
+                                                <dl>
+                                                    <dt>作用：</dt>
+                                                    <dd>选中指定元素相邻同级元素</dd>
+                                                    <dt>语法：</dt>
+                                                    <dd>选择器1+选择器2 {}（选择器1元素的同级相邻的选择器2元素）</dd>
+                                                </dl>
+                                            </li>
+                                            <li>
+                                                通用兄弟选择器
+                                                <dl>
+                                                    <dt>作用：</dt>
+                                                    <dd>选中指定元素下面符合条件的所有兄弟元素</dd>
+                                                    <dt>语法：</dt>
+                                                    <dd>选择器1~选择器2 {}（选择器1元素的同级相邻的符合选择器2所有元素）</dd>
+                                                </dl>
+                                            </li>
+                                            <li><span>注意：两种兄弟选择器，选择的是下面的兄弟。</span></li>
+                                        </ul>
+                                    </li>
+                                    <li>
+                                        <h6>属性选择器</h6>
+                                        <dl>
+                                            <dt>作用：</dt>
+                                            <dd>选中属性值符合一定要求的元素。</dd>
+                                            <dt>语法：</dt>
+                                            <dd>
+                                                <ol>
+                                                    <li>[属性名] 选中具有某个属性的元素</li>
+                                                    <li>[属性名="值"] 选中包含某个属性，且属性值等于指定值的元素</li>
+                                                    <li>[属性名^="值"] 选中包含某个属性，且属性值以指定的值开头的元素。</li>
+                                                    <li>[属性名$="值"] 选中包含某个属性，且属性值以指定的值结尾的元素。</li>
+                                                    <li>[属性名*=“值”] 选择包含某个属性，属性值包含指定值的元素</li>
+                                                </ol>
+                                            </dd>
+                                            <dt>举例：</dt>
+                                            <dd>
+                                                <dl>
+                                                    <dt>选中具有title属性的元素</dt>
+                                                    <dd>div[title]{color:red;}</dd>
+                                                    <dt>选中title属性值为atguigu的元素</dt>
+                                                    <dd>div[title="atguigu"]{color:red;}</dd>
+                                                    <dt>选中title属性值以a开头的元素</dt>
+                                                    <dd>div[title^="a"]{color:red;}</dd>
+                                                    <dt>选中title属性值以u结尾的元素</dt>
+                                                    <dd>div[title$="u"]{color:red;}</dd>
+                                                    <dt>选中title属性值包含g的元素</dt>
+                                                    <dd>div[title*="g"]{color:red;}</dd>
+                                                </dl>
+                                            </dd>
+                                        </dl>
+                                    </li>
+                                    <li>
+                                        <h6>伪类选择器</h6>
+                                        <ol>
+                                            <li>
+                                                <h6>动态伪类</h6>
+                                                <ol>
+                                                    <li>:link 超链接未被访问的状态</li>
+                                                    <li>:visited 超链接访问过的状态</li>
+                                                    <li>:hover 鼠标悬停在元素上的状态</li>
+                                                    <li>
+                                                        :active 元素激活的状态（鼠标按下时）<br>
+                                                        遵循以上首字母LVHA 的顺序
+                                                    </li>
+                                                    <li>
+                                                        :focus 获取焦点的元素<br>
+                                                        当用户点击元素、触摸元素、或通过键盘的“tab”键等方式选择元素时就是获得焦点。
+                                                        
+                                                    </li>
+                                                    <li>
+                                                        举例:
+<pre>
+    选中的是没有访问过的a元素 
+    a:link {
+        color: orange;
+    }
+    选中的是鼠标悬浮的span元素 
+    span:hover {
+        color: green;
+    }
+    选中的是获取焦点状态的input元素、获取焦点状态的select元素 
+    input:focus,select:focus {
+        color: orange;
+        background-color: green;
+    }<hr>
+    &lt;a href="https://www.baidu.com"&gt;去百度&lt;/a&gt;
+    &lt;span>尚硅谷&lt;/span&gt;
+    &lt;input type="text"&gt;
+    &lt;select&gt;
+        &lt;option value="beijing"&gt;北京&lt;/option&gt;
+        &lt;option value="shanghai"&gt;上海&lt;/option&gt;
+    &lt;/select&gt;
+</pre>
+                                                    </li>
+                                                </ol>
+            
+                                            </li>
+                                            <li>
+                                                <h6>结构伪类</h6>
+                                                常用的:
+                                                <ol>
+                                                    <li>:first-child 所有兄弟元素中的第一个。</li>
+                                                    <li>:last-child 所有兄弟元素中的最后一个。</li>
+                                                    <li>:nth-child(n) 所有兄弟元素中的第 n 个。</li>
+                                                    <li>:first-of-type 所有同类型兄弟元素中的第一个。</li>
+                                                    <li>:last-of-type 所有同类型兄弟元素中的最后一个。</li>
+                                                    <li>:nth-of-type(n) 所有同类型兄弟元素中的 第n个。</li>
+                                                </ol>
+                                                不常用的:
+                                                <ol>
+                                                    <li>:nth-last-child(n) 所有兄弟元素中的倒数第 n 个</li>
+                                                    <li>:nth-last-of-type(n) 所有同类型兄弟元素中的 倒数第 n 个</li>
+                                                    <li>:only-child 选择没有兄弟的元素（独生子女）</li>
+                                                    <li>:only-of-type 选择没有同类型兄弟的元素</li>
+                                                    <li>:root 根元素。</li>
+                                                    <li>:empty 内容为空元素（空格也算内容）</li>
+                                                </ol>
+                                                关于n的值
+                                                <ol>
+                                                    <li>0或不写：什么都选不中 —— 几乎不用。</li>
+                                                    <li>n：选中所有子元素 —— 几乎不用。。</li>
+                                                    <li>1~正无穷的整数 ：选中对应序号的子元素</li>
+                                                    <li>2n 或 even ：选中序号为偶数的子元素。</li>
+                                                    <li>2n+1或odd ：选中序号为奇数的子元素</li>
+                                                    <li> -n+3：选中的是前3个。</li>
+                                                </ol>
+                                            </li>
+                                            <li>
+                                                <h6>否定伪类</h6>
+                                                :not(选择器) 排除满足括号中条件的元素。
+                                            </li>
+                                            <li>
+                                                UI伪类:
+                                                <ol>
+                                                    <li>:checked 被选中的复选框或单选按钮。</li>
+                                                    <li>:enable 可用的表单元素（没有disabled 属性）。</li>
+                                                    <li>:disabled 不可用的表单元素（有disabled 属性）。</li>
+                                                </ol>
+                                            </li>
+                                            <li>
+                                                <h6>目标伪类</h6>
+                                                :target 选中锚点指向的元素
+                                            </li>
+                                            <li>
+                                                <h6>语言伪类</h6>
+                                                :lang() 根据指定的语言选择元素
+                                            </li>
+                                        </ol>
+                                    </li>
+                                    <li>
+                                        <h6>伪元素选择器</h6>
+                                        <ul>
+                                            <li>::first-letter 选中元素中的第一个文字</li>
+                                            <li>::first-line 选中元素中的第一行文字</li>
+                                            <li>::selection 选中被鼠标选中的内容。</li>
+                                            <li>::placeholder 选中输入框的提示文字</li>
+                                            <li>::before 在元素最开始的位置，创建一个子元素（必须用 content 属性指定内容）</li>
+                                            <li>::after 在元素最后的位置，创建一个子元素（必须用 content 属性指定内容）</li>
+                                        </ul>
+                                    </li>
+                                </ol>
+                            </li>
+                            <li>
+                                <h5>选择器的优先级（权重）</h5>
+                                <div>行内样式 > ID选择器 > 类选择器 > 元素选择器 > 通配选择器。</div>
+                            </li>
+                        </ol>
+                    </div>
+                    <h4>CSS三大特性</h4>
+                    <div> <!--css三大特性-->
+                        <ol> 
+                            <li>
+                                <h5>层叠性</h5>
+                                <div>概念：如果发生了样式冲突，那就会根据一定的规则（选择器优先级），进行样式的层叠（覆盖）</div>
+                                <div>样式冲突： 元素的同一个样式名，被设置了不同的值，这就是冲突。</div>
+                            </li>
+                            <li>
+                                <h5>继承性</h5>
+                                <div>概念：元素会自动拥有其父元素、或其祖先元素上所设置的某些样式</div>
+                            </li>
+                            <li><h5>优先级</h5></li>
+                        </ol>
+                    </div>
+                    <h4>CSS常用属性</h4>
+                    <ol> <!--CSS常用属性-->
+                        <li>
+                            <h5>像素的概念</h5>
+                            <dl>
+                                <dt>概念</dt>
+                                <dd>我们的电脑屏幕是，是由一个一个“小点”组成的，每个“小点”，就是一个像素（px）</dd>
+                                <dt>规律</dt>
+                                <dd>像素点越小，呈现的内容就越清晰、越细腻</dd>
+                            </dl>
+                        </li>
+                        <li>
+                            <h5>颜色的表示</h5>
+                            <ol>
+                                <li>颜色名(如:红色-red)</li>
+                                <li>rgb 或 rgba(红绿蓝透明度)</li>
+                                <li>HEX 或 HEXA(格式为：#rrggbb)</li>
+                                <li>HSL 或 HSLA(色相、饱和度、亮度)</li>
+                            </ol>    
+                        </li>
+                        <li>
+                            <h5>CSS字体属性</h5>
+                            <ol>
+                                <li>
+                                    <h6>字体大小</h6>
+                                    <dl>
+                                        <dt>属性名:</dt>
+                                        <dd>font-size</dd>
+                                        <dt>作用:dt>
+                                        <dd>控制字体的大小</dd>
+                                        <dt>语法:</dt>
+                                        <dd>div {font-size:40px;}</dd>
+                                        <dt>借助控制台看样式：</dt>
+                                        <dd>在Elements选项卡中找到响应代码</dd>
+                                    </dl>
+                                </li>
+                                <li>
+                                    <h6>字体族</h6>
+                                    <dl>
+                                        <dt>属性名:</dt>
+                                        <dd>font-family</dd>
+                                        <dt>作用:</dt>
+                                        <dd>控制字体类型</dd>
+                                        <dt>语法:</dt>
+                                        <dd>div{font-family: "STCaiyun","Microsoft YaHei",sans-serif}</dd>
+                                        <div class="tip-block">
+                                            <dt><em>注意:</em></dt>
+                                            <dd>
+                                                <ol>
+                                                    <li>使用字体的英文名字兼容性会更好，具体的英文名可以自行查询，或在电脑的设置里去寻找</li>
+                                                    <li>如果字体名包含空格，必须使用引号包裹起来</li>
+                                                    <li>可以设置多个字体，按照从左到右的顺序逐个查找，找到就用，没有找到就使用后面的,且通常在最后写上
+                                                        serif （衬线字体）或sans-serif（非衬线字体）</li>
+                                                    <li>windows 系统中，默认的字体就是微软雅黑。</li>
+                                                </ol>
+                                            </dd>
+                                        </div>
+                                    </dl>
+                                </li>
+                                <li>
+                                    <h6>字体风格</h6>
+                                    <dl>
+                                        <dt>属性名:</dt>
+                                        <dd>font-style</dd>
+                                        <dt>作用:</dt>
+                                        <dd>控制字体是否为斜体</dd>
+                                        <dt>常用值</dt>
+                                        <dd>
+                                            <ol>
+                                                <li>normal ：正常（默认值）</li>
+                                                <li>italic ：斜体（使用字体自带的斜体效果）</li>
+                                                <li>oblique ：斜体（强制倾斜产生的斜体效果）</li>
+                                            </ol>
+                                        </dd>
+                                        <dt>语法:</dt>
+                                        <dd>div{font-style:italic;}</dd>
+                                    </dl>
+                                </li>
+                                <li>
+                                    <h6>字体粗细</h6>
+                                    <dl>
+                                        <dt>属性名:</dt>
+                                        <dd>font-weight</dd>
+                                        <dt>作用:</dt>
+                                        <dd>控制字体的粗细</dd>
+                                        <dt>常用值:</dt>
+                                        <dd>
+                                            <ul>
+                                                <li>
+                                                    关键词
+                                                    <ol>
+                                                        <li>lighter ：细</li>
+                                                        <li>normal ： 正常</li>
+                                                        <li>bold ：粗</li>
+                                                        <li>bolder ：很粗 （多数字体不支持）</li>
+                                                    </ol>
+                                                </li>
+                                                <li>
+                                                    数值:
+                                                    <li>100~1000 且无单位，数值越大，字体越粗 （或一样粗，具体得看字体设计时的精确程度）</li>
+                                                    <li>100~300 等同于lighter,400~500 等同于normal ，600 及以上等同于bold</li>
+                                                </li>
+                                                <li>
+                                                    语法:
+                                                    <pre>
+                                                        div {  
+                                                        font-weight: bold; 
+                                                        }
+                                                        div {  
+                                                        font-weight: 600; 
+                                                        }
+                                                    </pre>
+                                                </li>
+                                            </ul>
+                                        </dd>
+                                    </dl>
+                                </li>
+                                <li>
+                                    <h6>字体复合写法</h6>
+                                    <dl>
+                                        <dt>属性名:</dt>
+                                        <dd>font ，可以把上述字体样式合并成一个属性</dd>
+                                        <dt>作用:</dt>
+                                        <dd>将上述所有字体相关的属性复合在一起编写</dd>
+                                        <dt>编写规则</dt>
+                                        <dd>
+                                            <ol>
+                                                <li>字体大小、字体族必须都写上</li>
+                                                <li>字体族必须是最后一位、字体大小必须是倒数第二位</li>
+                                                <li>各个属性间用空格隔开</li>
+                                            </ol>
+                                        </dd>
+                                        <dt>实际开发中更推荐:</dt>
+                                        <dd>复合写法(但这也不是绝对的，比如只想设置字体大小，那就直接用size 属性)</dd>
+                                    </dl>
+                                </li>
+                            </ol>
+                        </li>
+                        <li>
+                            <h5>CSS文本属性</h5>
+                            <ol>
+                                <li>
+                                    <h6>文本颜色</h6>
+                                    <dl>
+                                        <dt>属性名:</dt>
+                                        <dd>color</dd>
+                                        <dt>作用:</dt>
+                                        <dd>控制文字的颜色</dd>
+                                        <dt>可选值</dt>
+                                        <dd>
+                                            <ol>
+                                                <li>颜色名</li>
+                                                <li>rgb或rgba(开发中常用)</li>
+                                                <li>HEX或HEXA(开发中常用)</li>
+                                                <li>HSL或HSLA</li>
+                                            </ol>
+                                        </dd>
+                                        <dt>举例:</dt>
+                                        <dd>div {color:rgb(112,35,78);}</dd>
+                                    </dl>
+                                </li>
+                                <li>
+                                    <h6>文本间距</h6>
+                                    <dl>
+                                        <dt>字母间距：</dt>
+                                        <dd>letter-spacing</dd>
+                                        <dt>单词间距：</dt>
+                                        <dd>word-spacing（通过空格识别词）</dd>
+                                        <dt>属性值为像素（px ）</dt>
+                                        <dd>正值让间距增大，负值让间距缩小</dd>
+                                    </dl>
+                                </li>
+                                <li>
+                                    <h6>文本修饰</h6>
+                                    <dl>
+                                        <dt>属性名:</dt>
+                                        <dd>text-decoration</dd>
+                                        <dt>作用:</dt>
+                                        <dd>控制文本的各种装饰线</dd>
+                                        <dt>可选值:</dt>
+                                        <dd>
+                                            <ol>
+                                                <li>none ： 无装饰线（常用）</li>
+                                                <li>underline ：下划线（常用）</li>
+                                                <li>overline ： 上划线</li>
+                                                <li>line-through ： 删除线</li>
+                                            </ol>
+                                        </dd>
+                                        <dt>可搭配如下值使用：</dt>
+                                        <dd>
+                                            <ol>
+                                                <li>dotted ：虚线</li>
+                                                <li>wavy ：波浪线</li>
+                                                <li>也可以指定颜色</li>
+                                            </ol>
+                                        </dd>
+                                        <dt>举例:</dt>
+                                        <dd>a {text-decoration:none;}</dd>
+                                    </dl>
+                                </li>
+                                <li>
+                                    <h6>文本缩进</h6>
+                                    <dl>
+                                        <dt>属性名:</dt>
+                                        <dd>text-indent</dd>
+                                        <dt>作用:</dt>
+                                        <dd>控制文本首字母的缩进</dd>
+                                        <dt>属性值:</dt>
+                                        <dd>css中的长度单位，例如：px</dd>
+                                        <dt>举例:</dt>
+                                        <dd>div {text-indent:40px;}</dd>
+                                    </dl>
+                                </li>
+                                <li>
+                                    <h6>文本对齐_水平</h6>
+                                    <dl>
+                                        <dt>属性名：</dt>
+                                        <dd>text-align</dd>
+                                        <dt>作用：</dt>
+                                        <dd>控制文本的水平对齐方式</dd>
+                                        <dt>常用值:</dt>
+                                        <dd>
+                                            <ol>
+                                                <li>left ：左对齐（默认值）</li>
+                                                <li>right ：右对齐</li>
+                                                <li>center ：居中对齐</li>
+                                            </ol>
+                                        </dd>
+                                        <dt>举例:</dt>
+                                        <dd>div {text-align: center;}</dd>
+                                    </dl>
+                                </li>
+                                <li>
+                                    <h6>行高</h6>
+                                    <dl>
+                                        <dt>属性名：</dt>
+                                        <dd>line-height</dd>
+                                        <dt>作用:</dt>
+                                        <dd>控制一行文字的高度</dd>
+                                        <dt>可选值</dt>
+                                        <dd>
+                                            <ol>
+                                                <li>normal ：由浏览器根据文字大小决定的一个默认值</li>
+                                                <li>像素(px)</li>
+                                                <li>数字：参考自身font-size 的倍数（很常用）</li>
+                                                <li>百分比：参考自身font-size 的百分比</li>
+                                            </ol>
+                                        </dd>
+                                        <dt>备注</dt>
+                                        <dd>由于字体设计原因，文字在一行中，并不是绝对垂直居中，若一行中都是文字，不会太影响观感</dd>
+                                        <dt>举例:</dt>
+                                        <dd>
+                                            <pre>
+                                                div { 
+                                                    line-height: 60px;
+                                                    line-height: 1.5;
+                                                    line-height: 150%;
+                                                }
+                                            </pre>
+                                        </dd>
+                                    </dl>
+                                </li>
+                                <li>
+                                    <h6>文本对齐_垂直</h6>
+                                    <dl>
+                                        <dt>顶部:</dt>
+                                        <dd>无需任何属性，在垂直方向上，默认就是顶部对齐</dd>
+                                        <dt>居中:</dt>
+                                        <dd>对于单行文字，让height =line-height 即可</dd>
+                                        <dt>底部:</dt>
+                                        <dd>对于单行文字，目前一个临时的方式：<br>
+                                            让line-height = (height × 2) - font-size - x。<br>
+                                            备注：x是根据字体族，动态决定的一个值</dd>
+                                    </dl>
+                                </li>
+                                <li>
+                                    <h6>vertical-align</h6>
+                                    <dl>
+                                        <dt>属性名:</dt>
+                                        <dd>vertical-align</dd>
+                                        <dt>作用:</dt>
+                                        <dd>用于指定同一行元素之间，或 表格单元格 内文字的 垂直对齐方式</dd>
+                                        <dt>常用值:</dt>
+                                        <dd>
+                                            <ol>
+                                                <li>baseline （默认值）：使元素的基线与父元素的基线对齐</li>
+                                                <li>top：使元素的顶部与其所在行的顶部对齐</li>
+                                                <li>middle ：使元素的中部与父元素的基线加上父元素字母x的一半对齐</li>
+                                                <li>bottom ：使元素的底部与其所在行的底部对齐</li>
+                                                <li class="tip-block"><em>特别注意 ：</em> vertical-align 不能控制块元素</li>
+                                            </ol>
+                                        </dd>
+                                    </dl>
+                                </li>
+                            </ol>
+                        </li>
+                        <li>
+                            <h5>CSS列表属性</h5>
+                            <table>
+                                <caption><h6>列表相关的属性，可以作用在 ul、ol、li 元素上</h6></caption>
+                                <thead>
+                                    <tr>
+                                        <th>css属性名</th>
+                                        <th>功能</th>
+                                        <th>属性值</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>list-style-type</td>
+                                        <td>设置列表符号</td>
+                                        <td>
+                                            <div>常用值如下：</div> 
+                                            <div>none：不显示前面的标识（很常用！）</div> 
+                                            <div>square：实心方块</div> 
+                                            <div>disc：圆形</div> 
+                                            <div>decimal：数字</div> 
+                                            <div>lower-roman：小写罗马字</div> 
+                                            <div>upper-roman：大写罗马字</div> 
+                                            <div>lower-alpha：小写字母</div> 
+                                            <div>upper-alpha：大写字母</div> 
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>list-style-position</td>
+                                        <td>设置列表符号的位置</td>
+                                        <td>
+                                            <div>inside：在 li 的里面</div>
+                                            <div>outside：在 li的外边</div>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>list-style-image</td>
+                                        <td>自定义列表符号</td>
+                                        <td>url(图片地址)</td>
+                                    </tr>
+                                    <tr>
+                                        <td>list-style</td>
+                                        <td>复合属性</td>
+                                        <td>没有数量、顺序的要求</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </li>
+                        <li>
+                            <h5>CSS表格属性</h5>
+                            <table>
+                                <caption><h6>1. 边框相关属性（其他元素也能用）：</h6></caption>
+                                <thead>
+                                    <tr>
+                                        <th>CSS 属性名</th>
+                                        <th>功能</th>
+                                        <th>属性值</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>border-width</td>
+                                        <td>边框宽度</td>
+                                        <td>CSS中可用的长度值</td>
+                                    </tr>
+                                    <tr>
+                                        <td>border-color</td>
+                                        <td>边框颜色</td>
+                                        <td>CSS中可用的颜色值</td>
+                                    </tr>
+                                    <tr>
+                                        <td>border-style</td>
+                                        <td>边框风格</td>
+                                        <td>
+                                            <div>none 默认值</div>
+                                            <div>solid 实线</div>
+                                            <div>dashed 虚线</div>
+                                            <div>dotted 点线</div>
+                                            <div>double 双实线</div>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>border</td>
+                                        <td>边框复合属性</td>
+                                        <td>没有数量、顺序的要求</td>
+                                    </tr>
+                                </tbody>
+                                <tfoot>
+                                    <tr>
+                                        <td><em>注意：</em></td>
+                                        <td colspan="2">以上4个边框相关的属性,其他元素也可以用</td>
+                                    </tr>
+                                </tfoot>
+                            </table>
+                            <table>
+                                <caption><h6>2. 表格独有属性（只有table标签才能使用）：</h6></caption>
+                                <thead>
+                                    <tr>
+                                        <th>css属性名</th>
+                                        <th>功能</th>
+                                        <th>属性值</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>table-layout</td>
+                                        <td>设置列宽度</td>
+                                        <td>
+                                            <div>auto：列宽根据内容计算(默认值)</div>
+                                            <div>fixed：固定列宽，平均分</div>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>border-spacing</td>
+                                        <td>单元格间距</td>
+                                        <td>
+                                            <div>CSS中可用的长度值。</div>
+                                            <div>生效的前提：单元格边框不能合并</div>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>border-collapse</td>
+                                        <td>合并单元格边框</td>
+                                        <td>
+                                            <div>collapse：合并</div>
+                                            <div>separate：不合并</div>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>empty-cells</td>
+                                        <td>隐藏没有内容的单元格</td>
+                                        <td>
+                                            <div>show：显示，默认</div>
+                                            <div>hide：隐藏</div>
+                                            <div>生效前提：单元格不能合并</div>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>caption-side</td>
+                                        <td>设置表格标题位置</td>
+                                        <td>
+                                            <div>top：上面（默认值）</div>
+                                            <div>bottom：在表格下面</div>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                                <tfoot>
+                                    <tr>
+                                        <td colspan="3">以上5个属性，只有表格才能使用，即：&lt;table&gt;标签</td>
+                                    </tr>
+                                </tfoot>
+                            </table>
+                        </li>
+                        <li>
+                            <h5>CSS背景属性</h5>
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>css属性名</th>
+                                        <th>功能</th>
+                                        <th>属性值</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>background-color</td>
+                                        <td>设置背景颜色</td>
+                                        <td>符合CSS中颜色规范的值。默认背景颜色是 transparent</td>
+                                    </tr>
+                                    <tr>
+                                        <td>background-image</td>
+                                        <td>设置背景图片</td>
+                                        <td>url(图片的地址)</td>
+                                    </tr>
+                                    <tr>
+                                        <td>background-repeat</td>
+                                        <td>设置背景重复方式</td>
+                                        <td>
+                                            <div>repeat：重复，铺满整个元素，默认值</div>
+                                            <div>repeat-x：只在水平方向重复</div>
+                                            <div>repeat-y：只在垂直方向重复</div>
+                                            <div>no-repeat：不重复</div>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>bbackground-position</td>
+                                        <td>设置背景图位置</td>
+                                        <td>
+                                            <strong>通过关键字设置位置：</strong>
+                                            <div>写两个值，用空格隔开</div>
+                                            <div>水平：left、center、right</div>
+                                            <div>垂直: top、center、bottom</div>
+                                            <div>如果只写一个值，另一个方向的值取 center</div>
+                                            <strong>通过长度指定坐标位置：</strong>
+                                            <div>以元素左上角，为坐标原点，设置图片左上角的位置。</div>
+                                            <div>两个值，分别是x 坐标和y 坐标</div>
+                                            <div>垂直: 只写一个值，会被当做 x 坐标，y坐标取center</div>
+                                            <div>如果只写一个值，另一个方向的值取 center</div>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>background</td>
+                                        <td>复合属性</td>
+                                        <td>没有数量和顺序要求</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </li>    
+                        <li>
+                            <h5>CSS鼠标属性</h5>
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>CSS 属性名</th>
+                                        <th>功能</th>
+                                        <th>属性值</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>cursor</td>
+                                        <td>设置鼠标光标的样式</td>
+                                        <td>
+                                            <div>pointer ：小手</div>
+                                            <div>move ：移动图标</div>
+                                            <div>text ：文字选择器 </div>
+                                            <div>crosshair ：十字架</div>
+                                            <div>wait ：等待</div>
+                                            <div>help ：帮助</div>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                                <tfoot>
+                                    <tr>
+                                        <th colspan="3">自定义鼠标光标:cursor: url("./arrow.png"),pointer;</th>
+                                    </tr>
+                                </tfoot>
+                            </table>
+                        </li>
+                    </ol>
+                    <h4>CSS盒子模型</h4>
+                    <ol> <!--CSS盒子模型-->
+                        <li>
+                            <h5>css长度单位</h5>
+                            <ol>
+                                <li>px：像素</li>
+                                <li>em：相对元素font-size 的倍数</li>
+                                <li>rem：相对根字体大小，html标签就是根</li>
+                                <li>%：相对父元素计算</li>
+                                <span class="note">注意：</span>CSS中设置长度，必须加单位，否则样式无效！
+                            </ol>
+                        </li>
+                        <li>
+                            <h5>元素的显示模式</h5>
+                            <ul>
+                                <li>
+                                    块元素（block）
+                                    <dl>
+                                        <dt>又称:</dt>
+                                        <dd>块级元素</dd>
+                                        <dt>特点</dt>
+                                        <dd>
+                                            <ol>
+                                                <li>在页面中独占一行，不会与任何元素共用一行，是从上到下排列的</li>
+                                                <li>默认宽度：撑满父元素</li>
+                                                <li>默认高度：由内容撑开</li>
+                                                <li>可以通过CSS 设置宽高</li>
+                                            </ol>
+                                        </dd>
+                                    </dl>
+                                </li>
+                                <li>
+                                    行内元素（inline）
+                                    <dl>
+                                        <dt>又称</dt>
+                                        <dd>内联元素</dd>
+                                        <dt>特点</dt>
+                                        <dd>
+                                            <ol>
+                                                <li>在页面中不独占一行，一行中不能容纳下的行内元素，会在下一行继续从左到右排列</li>
+                                                <li>默认宽度：由内容撑开</li>
+                                                <li>默认高度：由内容撑开</li>
+                                                <li>无法通过CSS 设置宽高</li>
+                                            </ol>
+                                        </dd>
+                                    </dl>
+                                </li>
+                                <li>
+                                    行内块元素（inline-block）
+                                    <dl>
+                                        <dt>又称：</dt>
+                                        <dd>内联块元素</dd>
+                                        <dt>特点:</dt>
+                                        <dd>
+                                            <ol>
+                                                <li>在页面中不独占一行，一行中不能容纳下的行内元素，会在下一行继续从左到右排列</li>
+                                                <li>默认宽度：由内容撑开</li>
+                                                <li>默认高度：由内容撑开</li>
+                                                <li>在可以通过CSS 设置宽高</li>
+                                            </ol>
+                                        </dd>
+                                    </dl>
+                                </li>
+                            </ul>
+                        </li>
+                        <li>
+                            <h5>总结各元素的显示模式</h5>
+                            <ul>
+                                <li>
+                                    块元素（block）
+                                    <ol>
+                                        <li>主体结构标签：&lt;html&gt; 、&lt;body&gt;</li>
+                                        <li>排版标签：&lt;h1&gt;~&lt;h6&gt; 、&lt;hr&gt;、&lt;p&gt;、&lt;pre&gt;、&lt;div&gt;</li>
+                                        <li>列表标签：&lt;ul&gt;、&lt;ol&gt; 、&lt;li&gt;、&lt;dl&gt;、&lt;dt&gt;、&lt;dd&gt;</li>
+                                        <li>表格相关标签：&lt;table&gt; 、&lt;tbody&gt; 、&lt;thead&gt; 、&lt;tfoot&gt; 、&lt;tr&gt;、&lt;caption&gt;</li>
+                                        <li>&lt;form&gt;与&lt;option&gt;</li>
+                                    </ol>
+                                </li>
+                                <li>
+                                    行内元素（inline）
+                                    <ol>
+                                        <li>文本标签：&lt;br&gt; 、&lt;em&gt; 、&lt;strong&gt; 、&lt;sup&gt; 、&lt;sub&gt;、&lt;del&gt;、&lt;ins&gt;</li>
+                                        <li>&lt;a&gt;与&lt;label&gt;</li>
+                                    </ol>
+                                </li>
+                                <li>
+                                    行内块元素（inline-block）
+                                    <ol>
+                                        <li>图片：&lt;img&gt;</li>
+                                        <li>单元格：&lt;td&gt; 、&lt;th&gt;</li>
+                                        <li>表单控件：&lt;input&gt;、&lt;textarea&gt;、&lt;select&gt;、&lt;button&gt;</li>
+                                        <li>框架标签：&lt;iframe&gt;</li>
+                                    </ol>
+                                </li>
+                            </ul>
+                        </li>
+                        <li>
+                            <h5>修改元素的显示模式</h5>
+                            <table>
+                                <caption>通过CSS中的display属性可以修改元素的默认显示模式，常用值如下：</caption>
+                                <thead>
+                                    <tr>
+                                        <th>值</th>
+                                        <th>描述</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>none</td>
+                                        <td>元素会被隐藏</td>
+                                    </tr>
+                                    <tr>
+                                        <td>block</td>
+                                        <td>元素将作为块级元素显示</td>
+                                    </tr>
+                                    <tr>
+                                        <td>inline</td>
+                                        <td>元素将作为内联元素显示</td>
+                                    </tr>
+                                    <tr>
+                                        <td>inline-block</td>
+                                        <td>元素将作为行内块元素显示</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </li>
+                        <li>
+                            <h5>盒子模型的组成</h5>
+                            <div>CSS 会把所有的HTML元素都看成一个盒子，所有的样式也都是基于这个盒子</div>
+                            <ol>
+                                <li>margin（外边距）： 盒子与外界的距离</li>
+                                <li>border（边框）： 盒子的边框</li>
+                                <li>padding（内边距）： 紧贴内容的补白区域</li>
+                                <li>content（内容）：元素中的文本或后代元素都是它的内容</li>
+                            </ol>
+                            <div>盒子的大小 = content + 左右 padding + 左右 border</div>
+                        </li>
+                        <li>
+                            <h5>盒子内容区（content）</h5>
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>CSS 属性名</th>
+                                        <th>功能</th>
+                                        <th>属性值</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>width</td>
+                                        <td>设置内容区域宽度</td>
+                                        <td>长度</td>
+                                    </tr>
+                                    <tr>
+                                        <td>max-width</td>
+                                        <td>设置内容区域的最大宽度</td>
+                                        <td>长度</td>
+                                    </tr>
+                                    <tr>
+                                        <td>min-width</td>
+                                        <td>设置内容区域的最小宽度</td>
+                                        <td>长度</td>
+                                    </tr>
+                                    <tr>
+                                        <td>height</td>
+                                        <td>设置内容区域的高度</td>
+                                        <td>长度</td>
+                                    </tr>
+                                    <tr>
+                                        <td>max-height</td>
+                                        <td>设置内容区域的最大高度</td>
+                                        <td>长度</td>
+                                    </tr>
+                                    <tr>
+                                        <td>min-height</td>
+                                        <td>设置内容区域的最小高度</td>
+                                        <td>长度</td>
+                                    </tr>
+                                </tbody>
+                                <tfoot>
+                                    <tr>
+                                        <td class="note">注意:</td>
+                                        <td colspan="2">
+                                            <div>max-width、min-width 一般不与 width 一起使用</div>
+                                            <div>max-height、min-height 一般不与 height一起使用</div>
+                                        </td>
+                                    </tr>
+                                </tfoot>
+                            </table>
+                        </li>
+                        <li>
+                            <h5>关于默认宽度（padding）</h5>
+                            <div>所谓的默认宽度，就是不设置width属性时，元素所呈现出来的宽度</div>
+                            <div>总宽度 = 父的content — 自身的左右margin</div>
+                            <div>内容区的宽度 =  父的content — 自身的左右margin — 自身的左右border — 自身的左右padding</div>
+                        </li>   
+                        <li>
+                            <h5>盒子内边距（padding）</h5>
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>CSS 属性名</th>
+                                        <th>功能</th>
+                                        <th>属性值</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>padding-top</td>
+                                        <td>上内边距</td>
+                                        <td>长度</td>
+                                    </tr>
+                                    <tr>
+                                        <td>padding-right</td>
+                                        <td>右内边距</td>
+                                        <td>长度</td>
+                                    </tr>
+                                    <tr>
+                                        <td>padding-bottom</td>
+                                        <td>下内边距</td>
+                                        <td>长度</td>
+                                    </tr>
+                                    <tr>
+                                        <td>padding-left</td>
+                                        <td>左内边距</td>
+                                        <td>长度</td>
+                                    </tr>
+                                    <tr>
+                                        <td>padding</td>
+                                        <td>复合属性</td>
+                                        <td>长度，可以设置 1 ~ 4 个值</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                            <h5>padding复合属性的使用规则：</h5>
+                            <ol>
+                                <li>padding: 10px; 四个方向内边距都是 10px</li>
+                                <li>padding: 10px 20px; 上10px，左右20px 。（上下、左右）</li>
+                                <li>padding: 10px 20px 30px; 上10px，左右20px，下30px。（上、左右、下）</li>
+                                <li>padding: 10px 20px 30px 40px;上10px，右20px，下30px，左40px。（上、右、下、左）</li>
+                                <div class="note">注意点：</div>
+                                <ol>
+                                    <li>padding 的值不能为负数</li>
+                                    <li>行内元素 的 左右内边距是没问题的，上下内边距不能完美的设置</li>
+                                    <li>块级元素、行内块元素，四个方向内边距都可以完美设置</li>
+                                </ol>
+                            </ol>
+                        </li>
+                        <li>
+                            <h5>盒子边框（border）</h5>
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>CSS 属性名</th>
+                                        <th>功能</th>
+                                        <th>属性值</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>border-style</td>
+                                        <td>边框线风格复合了四个方向的边框风格</td>
+                                        <td>
+                                            none： 默认值<br>
+                                            solid： 实线<br>
+                                            dashed： 虚线<br>
+                                            dotted： 点线<br>
+                                            double： 双实线
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>border-width</td>
+                                        <td>边框线宽度复合了四个方向的边框宽度</td>
+                                        <td>长度，默认3px</td>
+                                    </tr>
+                                    <tr>
+                                        <td>border-color</td>
+                                        <td>边框线颜色复合了四个方向的边框颜色</td>
+                                        <td>颜色，默认黑色</td>
+                                    </tr>
+                                    <tr>
+                                        <td>border</td>
+                                        <td>复合属性</td>
+                                        <td>没有顺序和数量要求</td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            border-left <br>
+                                            border-left-style<br>
+                                            border-left-width<br>
+                                            border-left-color<br>
+                                            border-right<br>
+                                            border-right-style<br>
+                                            border-right-width<br>
+                                            border-right-color<br>
+                                            border-top<br>
+                                            border-top-style<br>
+                                            border-top-width<br>
+                                            border-top-color<br>
+                                            border-bottom<br>
+                                            border-bottom-style<br>
+                                            border-bottom-width<br>
+                                            border-bottom-color
+                                        </td>
+                                        <td>分别设置各个方向的边框</td>
+                                        <td>没有顺序和数量要求</td>
+                                    </tr>
+                                </tbody>
+                                <tfoot>
+                                    <tr>
+                                        <td colspan="3">
+                                            边框相关属性共 20个。
+                                            border-style、border-width、border-color也是复合属性
+                                        </td>
+                                    </tr>
+                                </tfoot>
+                            </table>
+                        </li>
+                        <li>
+                            <h5>盒子外边距_margin</h5>
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>CSS 属性名</th>
+                                        <th>功能</th>
+                                        <th>属性值</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>margin-left</td>
+                                        <td>左外边距</td>
+                                        <td>CSS中的长度值</td>
+                                    </tr>
+                                    <tr>
+                                        <td>margin-right</td>
+                                        <td>右外边距</td>
+                                        <td>CSS中的长度值</td>
+                                    </tr>
+                                    <tr>
+                                        <td>margin-top</td>
+                                        <td>上外边距</td>
+                                        <td>CSS中的长度值</td>
+                                    </tr>
+                                    <tr>
+                                        <td>margin-bottom</td>
+                                        <td>下外边距</td>
+                                        <td>CSS中的长度值</td>
+                                    </tr>
+                                    <tr>
+                                        <td>margin</td>
+                                        <td>复合属性，可以写1~4个值</td>
+                                        <td>CSS中的长度值</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                            <ol>
+                                <li>
+                                    <h6>margin 注意事项</h6>
+                                    <ol>
+                                        <li>子元素的margin，是参考父元素的content计算的。（因为是父亲的content中承装着子元素）</li>
+                                        <li>上margin、左margin：影响自己的位置；下margin、右margin：影响后面兄弟元素的位置</li>
+                                        <li>块级元素、行内块元素，均可以完美地设置四个方向的margin；但行内元素，左右margin可以完美设置，上下margin设置无效</li>
+                                        <li>margin的值也可以是 auto，如果给一个块级元素设置左右margin都为 auto，该块级元素会在父元素中水平居中</li>
+                                        <li>margin的值可以是负值</li>
+                                    </ol>
+                                </li>
+                                <li>
+                                    <h6>margin 塌陷问题</h6>
+                                    <dl>
+                                        <dt>margin 塌陷:</dt>
+                                        <dd>第一个子元素的上margin会作用在父元素上，最后一个子元素的下margin会作用在父元素上</dd>
+                                        <dt>解决方案:</dt>
+                                        <dd>
+                                            方案一： 给父元素设置不为 0 的padding <br>
+                                            方案二： 给父元素设置宽度不为 0 的border <br>
+                                            方案三：给父元素设置 css 样式 overflow:hidden 
+                                        </dd>
+                                    </dl>
+                                </li>
+                                <li>
+                                    <h6>margin 合并问题</h6>
+                                    <dl>
+                                        <dt>margin 合并 是:</dt>
+                                        <dd>上面兄弟元素的下外边距和下面兄弟元素的上外边距会合并，取一个最大的值，而不是相加</dd>
+                                        <dt>解决 margin 塌陷:</dt>
+                                        <dd>无需解决，布局的时候上下的兄弟元素，只给一个设置上下外边距就可以了</dd>
+                                    </dl>
+                                </li>
+                            </ol>
+                        </li>
+                        <li>
+                            <h5>处理内容溢出</h5>
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>CSS 属性名</th>
+                                        <th>功能</th>
+                                        <th>属性值</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>overflow</td>
+                                        <td>溢出内容的处理方式</td>
+                                        <td>
+                                            visible ：显示，默认值<br>
+                                            hidden ：隐藏<br>
+                                            scroll ：显示滚动条，不论内容是否溢出<br>
+                                            auto ：自动显示滚动条，内容不溢出不显示
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>overflow-x</td>
+                                        <td>水平方向溢出内容的处理方式</td>
+                                        <td>同 overflow</td>
+                                    </tr>
+                                    <tr>
+                                        <td>overflow-y</td>
+                                        <td>垂直方向溢出内容给的处理方式</td>
+                                        <td>同 overflow</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                            <div class="note">注意:</div>
+                            <ol>
+                                <li>overflow-x、overflow-y不能一个是hidden，一个是visible，是实验性属性，不建议使用</li>
+                                <li>overflow常用的值是hidden和auto，除了能处理溢出的显示方式，还可以解决很多疑难杂症</li>
+                            </ol>
+                        </li>
+                        <li>
+                            <h5>隐藏元素的方式</h5>
+                            <div>方式一：visibility 属性</div> 
+                            visibility属性默认值是show，如果设置为hidden，元素会隐藏。元素看不见了，还占有原来的位置（元素的大小依然保持）
+                            <div>方式二： display 属性</div>
+                            设置display:none，就可以让元素隐藏。彻底地隐藏，不但看不见，也不占用任何位置，没有大小宽高
+                        </li>
+                        <li>
+                            <h5>样式的继承</h5>
+                            <span>有些样式会继承，元素如果本身设置了某个样式，就使用本身设置的样式；但如果本身没有设置某个样式，会从父元素开始一级一级继承（优先继承离得近的祖先元素）</span>
+                            <div>会继承的 css 属性:</div>
+                            字体属性、文本属性（除了vertical-align）、文字颜色 等
+                            <div>不会继承的 css 属性:</div>
+                            边框、背景、内边距、外边距、宽高、溢出方式 等。
+                            <div class="note">一个规律：能继承的属性，都是不影响布局的，简单说：都是和盒子模型没关系的</div>
+                        </li>
+                        <li>
+                            <h5>默认样式</h5>
+                            <div>优先级：元素的默认样式  >  继承的样式，所以如果要重置元素的默认样式，选择器一定要直接选择器到该元素。</div>
+                        </li>
+                        <li>
+                            <h5>布局小技巧</h5>
+                            <ol>
+                                <li>行内元素、行内块元素，可以被父元素当做文本处理</li>
+                                <li>
+                                    如何让子元素，在父亲中 水平居中：
+                                    <ul>
+                                        <li>若子元素为块元素，给父元素加上：margin:0 auto;</li>
+                                        <li>若子元素为行内元素、行内块元素，给父元素加上：text-align:center</li>
+                                    </ul>
+                                </li>
+                                <li>
+                                    如何让子元素，在父亲中 垂直居中：
+                                    <ul>
+                                        <li>若子元素为块元素，给子元素加上：margin-top，值为：(父元素content－子元素盒子总高) / 2</li>
+                                        <li>
+                                            若子元素为行内元素、行内块元素：<br>
+                                            让父元素的height = line-height，每个子元素都加上：verticalalign:middle;<br>
+                                            补充：若想绝对垂直居中，父元素font-size设置为0
+                                        </li>
+                                    </ul>
+                                </li>
+                            </ol>
+                        </li>
+                        <li>
+                            <h5>元素之间的空白问题</h5>
+                            <dl>
+                                <dt>产生的原因：</dt>
+                                <dd>行内元素、行内块元素，彼此之间的换行会被浏览器解析为一个空白字符</dd>
+                                <dt>解决方案：</dt>
+                                <dd>
+                                    1. 方案一： 去掉换行和空格（不推荐）<br>
+                                    2. 方案二： 给父元素设置 font-size:0，再给需要显示文字的元素，单独设置字体大小（推荐）
+                                </dd>
+                            </dl>
+                        </li>
+                        <li>
+                            <h5>行内块的幽灵空白问题</h5>
+                            <dl>
+                                <dt>产生原因：</dt>
+                                <dd>行内块元素与文本的基线对齐，而文本的基线与文本最底端之间是有一定距离的</dd>
+                                <dt>解决方案：</dt>
+                                <dd>
+                                    方案一： 给行行内块设置vertical，值不为baseline即可，设置为middel、bottom、top 均可<br>
+                                    方案二： 若父元素中只有一张图片，设置图片为 display:block <br>
+                                    方案三： 给父元素设置font-size: 0 。如果该行内块内部还有文本，则需单独设置font-size
+                                </dd>
+                            </dl>
+                        </li>
+                    </ol>
+                    <h4>浮动</h4>
+                    <ol>
+                        <li>
+                            <h5>浮动的简介</h5>
+                            在最初，浮动是用来实现文字环绕图片效果的，现在浮动是主流的页面布局方式之一
+                        </li>
+                        <li>
+                            <h5>解决浮动产生的影响</h5>
+                            <dl>
+                                <dt>对兄弟元素的影响：</dt>
+                                <dd>后面的兄弟元素，会占据浮动元素之前的位置，在浮动元素的下面；对前面的兄弟无影响</dd>
+                                <dt>对父元素的影响：</dt>
+                                <dd>不能撑起父元素的高度，导致父元素高度塌陷；但父元素的宽度依然束缚浮动的元素</dd>
+                            </dl>
+                            <h5>解决方案：</h5>
+                            <ol>
+                                <li>方案一： 给父元素指定高度</li>
+                                <li>方案二： 给父元素也设置浮动，带来其他影响</li>
+                                <li>方案三： 给父元素设置 overflow:hidden </li>
+                                <li>方案四： 在所有浮动元素的最后面，添加一个块级元素，并给该块级元素设置 clear:both</li>
+                                <li>
+                                    给浮动元素的父元素后加个空伪元素清除浮动，原理与方案四相同。===> 推荐使用
+                                    <pre>
+                                        .parent::after {
+                                            content: "";
+                                            display: block;
+                                            clear:both;
+                                        }
+                                    </pre>
+                                </li>
+                            </ol>
+                            布局中的一个原则：设置浮动的时候，兄弟元素要么全都浮动，要么全都不浮动
+                        </li>
+                        <li>
+                            <h5>浮动相关属性</h5>
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>CSS 属性</th>
+                                        <th>功能</th>
+                                        <th>属性值</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>float</td>
+                                        <td>设置浮动</td>
+                                        <td>left : 设置左浮动<br>
+                                            right : 设置右浮动<br>
+                                            none ：不浮动，默认值</td>
+                                    </tr>
+                                    <tr>
+                                        <td>clear</td>
+                                        <td>清除浮动<br>清除前面兄弟元素浮动元素的响应</td>
+                                        <td>left : 清除前面左浮动的影响<br>
+                                            right : 清除前面右浮动的影响<br>
+                                            none ：清除前面左右浮动的影响</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </li>
+                        <li>
+                            <h5>定位</h5>
+
+                        </li>
+                    </ol>
+                </div>
+            </article>
+        </section>
+        <section id="plc-section">     <!--PLC技术章节 id用于锚点链接-->
+            <h2>PLC</h2> <!-- 章节主标题 -->
+            <article>  <!-- 章节具体内容 -->
+                <h3 id="mitsubishi">三菱</h3>  <!-- 三菱子分类 -->
+                <div>
+                    <h4 id="mitsubishi-section1">三菱第一节</h4>
+                    <div>
+                        <pre>
+                            此处待以后填写
+                        </pre>
+                    </div>
+                    <h4 id="mitsubishi-section2">三菱第二节</h4>
+                    <div>
+                        <h5 id="mitsubishi-section2-1">三菱第二节第一段</h5>
+                        <p>此处待以后填写</p>
+                        <h5 id="mitsubishi-section2-2">三菱第二节第二段</h5>
+                        <p>此处待以后填写</p>
+                        <h5 id="mitsubishi-section2-3">三菱第二节第三段</h5>
+                        <p>此处待以后填写</p>
+                    </div>
+                </div>
+                
+                <!-- 西门子子分类 -->
+                <h3 id="siemens">西门子</h3>
+                <div>
+                    <h4 id="siemens-section1">西门子第一节</h4>
+                    <div>
+                        <pre>
+                            此处待以后填写
+                        </pre>
+                    </div>
+                    <h4 id="siemens-section2">西门子第二节</h4>
+                    <div>
+                        <h5 id="siemens-section2-1">西门子第二节第一段</h5>
+                        <p>此处待以后填写</p>
+                        <h5 id="siemens-section2-2">西门子第二节第二段</h5>
+                        <p>此处待以后填写</p>
+                        <h5 id="siemens-section2-3">西门子第二节第三段</h5>
+                        <p>此处待以后填写</p>
+                    </div>
+                </div>
+            </article>
+        </section>
+        <section id="pc-section">    <!--PC技术章节 id用于锚点链接-->
+            <h2>PC</h2>
+            <article>
+                <!-- 软件子分类 -->
+                <h3 id="software">软件</h3>
+                <div>
+                    <h4 id="vscode">VS Code</h4>
+                    <div>
+                        <h5 id="Keyboard-Shortcut">常用快捷键</h5>
+                        <ol>
+                            <li>&#x2460;,Ctrl+Shift+P: 命令面板; &#x2461;,Ctrl+Shift+k: 删除光标行; &#x2462;Ctrl+Shift+L: 选择所有匹配项</li>
+                            <li>&#x2460;Ctrl+P: 快速打开文件; &#x2461;Ctrl+`: 打开终端; &#x2462;Ctrl+D: 选择下一个匹配项; &#x2463;Ctrl+/: 注释/取消注释</li>
+                            <li>&#x2460;Shift+Alt+↑/↓: 向上/下复制光标行; &#x2461;Shift+Alt+F: 格式化代码</li>
+                            <li>&#x2460;Alt+↑/↓: 上下移动行; &#x2461;Alt+光标:同时选多处</li>
+                        </ol>
+                        <h5 id="tips">使用技巧</h5>
+                        <h6>HTML插件和技巧</h6>
+                        <div>
+                            <p>
+                               安装 Live Server 插件；使用VSCode打开的是文件夹，否则 Live Server 插件无法正常工作！<br>
+                               安装 Auto Rename Tag 插件; 自动同步修改配对的开始/结束标签。这是实现“成对修改”的基础<br>
+                                浏览器的默认语言:设置-扩展-emmet-variables-添加项 lang值改为zh-CN 即为中文<br>
+                                关闭右侧的缩略图：上面的导航栏找到查看-外观-缩略图-去掉对勾
+                            </p>
+                        </div>
+                        <h5 id="Keyboard-Shortcut1">常用快捷键</h5>
+                        <ol>
+                            <li>&#x2460;,Ctrl+Shift+P: 命令面板; &#x2461;,Ctrl+Shift+k: 删除光标行; &#x2462;Ctrl+Shift+L: 选择所有匹配项</li>
+                            <li>&#x2460;Ctrl+P: 快速打开文件; &#x2461;Ctrl+`: 打开终端; &#x2462;Ctrl+D: 选择下一个匹配项; &#x2463;Ctrl+/: 注释/取消注释</li>
+                            <li>&#x2460;Shift+Alt+↑/↓: 向上/下复制光标行; &#x2461;Shift+Alt+F: 格式化代码</li>
+                            <li>&#x2460;Alt+↑/↓: 上下移动行; &#x2461;Alt+光标:同时选多处</li>
+                        </ol>
+                        <h5 id="tips1">使用技巧</h5>
+                        <p>
+                            Lorem ipsum dolor, sit amet consectetur adipisicing elit. Alias possimus eum facilis in soluta ab quis harum,
+                             enim vitae voluptatum et accusamus eligendi ad deserunt blanditiis mollitia, 
+                             quas culpa quibusdam voluptas iusto eaque recusandae.
+                              Dicta natus id assumenda cupiditate exercitationem eveniet magnam corporis. Doloremque quibusdam 
+                              esse dicta dolores accusantium neque!
+                        </p>
+                    </div>
+                </div>
+                <!-- 网络子分类 -->
+                <h3 id="network">网络</h3>
+                <div>
+                    <h4 id=" internet">互联网</h4>
+                    <div>
+                        <h5 id="Keyboard-Shortcut">常用快捷键</h5>
+                        <ol>
+                            <li>&#x2460;,Ctrl+Shift+P: 命令面板; &#x2461;,Ctrl+Shift+k: 删除光标行; &#x2462;Ctrl+Shift+L: 选择所有匹配项</li>
+                            <li>&#x2460;Ctrl+P: 快速打开文件; &#x2461;Ctrl+`: 打开终端; &#x2462;Ctrl+D: 选择下一个匹配项; &#x2463;Ctrl+/: 注释/取消注释</li>
+                            <li>&#x2460;Shift+Alt+↑/↓: 向上/下复制光标行; &#x2461;Shift+Alt+F: 格式化代码</li>
+                            <li>&#x2460;Alt+↑/↓: 上下移动行; &#x2461;Alt+光标:同时选多处</li>
+                        </ol>
+                        <h5 id="tips">使用技巧</h5>
+                        <p>
+                            Lorem ipsum dolor sit amet consectetur adipisicing elit. Nostrum beatae ratione optio soluta ipsa natus iure non sequi laboriosam, 
+                            aliquam quidem quia esse corrupti hic molestiae facere pariatur laudantium. Sequi nam reiciendis dolores
+                             qui placeat commodi facere, quis illum! Fugiat vel excepturi iure voluptatibus placeat eveniet repellat
+                              quibusdam nesciunt ullam fuga facere, repellendus sed vero! Alias voluptas modi repellendus, 
+                              non architecto, quam dolorem eaque molestias, necessitatibus impedit officia. 
+                              Corrupti obcaecati quas sed. Delectus quis tenetur ad, dolorem quasi minus saepe? 
+                              Rem odio nostrum vel odit, dolore maiores soluta dignissimos voluptate debitis consectetur dicta.
+                               Molestiae animi doloribus tempore quam in omnis amet dolor saepe corporis. Rerum, 
+                               voluptatibus quo molestiae voluptatum ipsum corrupti, quod libero officiis earum pariatur,
+                                ex voluptate? Debitis, modi nobis libero consectetur officia placeat ipsum quas,
+                                 deleniti molestiae quaerat culpa, similique est velit eos perferendis error incidunt 
+                                 fugiat reprehenderit qui voluptates reiciendis corporis beatae. Ex facere magni enim 
+                                 nobis dolorem voluptates iste quaerat est fugit dolor quae soluta ducimus asperiores 
+                                 earum distinctio totam quasi, expedita voluptate nulla accusantium, eveniet explicabo 
+                                 deleniti, dignissimos libero. Labore ratione ut, mollitia, aspernatur atque fugiat 
+                                 voluptatibus distinctio temporibus quaerat culpa nobis alias, nisi libero maiores
+                                  itaque reiciendis ad sequi quisquam aut quia tempore. Culpa consectetur ipsum voluptatem iure
+                                   quisquam maxime qui, tempore ipsam quas, itaque commodi. Facere quis, error quidem at aspernatur
+                                    incidunt est odio doloremque, architecto molestiae, facilis tempore rerum itaque placeat a
+                                     illo veritatis cupiditate quisquam dolor voluptatem sint vel. Enim sapiente dolore, placeat 
+                                     quas animi nisi eligendi distinctio assumenda aperiam itaque sint ullam dignissimos non culpa
+                                      ex consequatur ad accusantium possimus, fugiat cupiditate. Inventore, reiciendis! Inventore 
+                                      facere iure ipsa, eveniet doloribus molestias aperiam atque eos dolorum sequi magnam facilis
+                                       exercitationem deserunt voluptas minus fuga beatae illo sapiente maiores tempore repellat,
+                                        ex iusto. Sit beatae eligendi accusantium ullam? Consequatur maiores dolore iusto perferendis
+                                        facilis recusandae. Voluptate similique perferendis ratione laudantium? Beatae earum sunt 
+                                        molestiae eius. Eveniet fugiat molestias, ut nobis quasi tenetur? Corporis iste dolor 
+                                        voluptas exercitationem nemo, deleniti, necessitatibus recusandae ipsa porro itaque odit
+                                         autem hic, praesentium impedit voluptates? Nostrum voluptatibus earum fugit eos illum 
+                                         voluptas, exercitationem molestias maiores doloribus beatae iste hic modi architecto eum
+                                          eveniet, facere quos. Distinctio, dolores? Sed vel hic eum nesciunt voluptatem, quae labore
+                                           rerum qui, aspernatur quidem debitis iusto deleniti quia consequuntur facilis obcaecati?
+                                            Placeat veniam, consequuntur atque vel modi repudiandae, quae odio cum dolores sit
+                                             quibusdam assumenda, reiciendis ducimus error doloribus hic ea optio itaque nesciunt
+                                              rem! Saepe accusamus facere placeat maxime tenetur illo? Ipsum temporibus excepturi
+                                               eligendi quis eaque harum at non placeat hic obcaecati! Dolorum corporis vitae 
+                                               quisquam nisi accusantium. Dolor, dolorum repudiandae! Perferendis modi iste 
+                                               consequatur quisquam facere sint enim quae commodi, distinctio vel molestias inventore
+                                               architecto autem consequuntur nulla repudiandae cum eius ipsa, dolorem ut, maiores 
+                                               dolore. Illum officiis ab esse consequatur doloribus nesciunt mollitia rem minus 
+                                               dolores perferendis magnam obcaecati autem porro facere consequuntur libero quisquam
+                                               provident harum quis unde est, asperiores omnis. Voluptas modi officiis saepe
+                                                reiciendis quod doloremque dolorum harum aliquam, itaque magni, minus aspernatur
+                                                 necessitatibus assumenda?
+                        </p>
+                        <h5 id="Keyboard-Shortcut1">常用快捷键</h5>
+                        <ol>
+                            <li>&#x2460;,Ctrl+Shift+P: 命令面板; &#x2461;,Ctrl+Shift+k: 删除光标行; &#x2462;Ctrl+Shift+L: 选择所有匹配项</li>
+                            <li>&#x2460;Ctrl+P: 快速打开文件; &#x2461;Ctrl+`: 打开终端; &#x2462;Ctrl+D: 选择下一个匹配项; &#x2463;Ctrl+/: 注释/取消注释</li>
+                            <li>&#x2460;Shift+Alt+↑/↓: 向上/下复制光标行; &#x2461;Shift+Alt+F: 格式化代码</li>
+                            <li>&#x2460;Alt+↑/↓: 上下移动行; &#x2461;Alt+光标:同时选多处</li>
+                        </ol>
+                        <h5 id="tips1">使用技巧</h5>
+                        <p>
+                            Lorem ipsum dolor, sit amet consectetur adipisicing elit. Alias possimus eum facilis in soluta ab quis harum,
+                             enim vitae voluptatum et accusamus eligendi ad deserunt blanditiis mollitia, 
+                             quas culpa quibusdam voluptas iusto eaque recusandae.
+                              Dicta natus id assumenda cupiditate exercitationem eveniet magnam corporis. Doloremque quibusdam 
+                              esse dicta dolores accusantium neque!
+                        </p>
+                    </div>
+                </div>
+            </article>
+        </section>
+    </main>
+
+    <!-- 
+    ===========================================
+    JavaScript代码
+    处理页面交互逻辑
+    ===========================================
+    -->
+    <script src="./soft/我的技术笔记.js"></script
+</body>
+</html>
